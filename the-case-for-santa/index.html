@@ -246,9 +246,150 @@ html[data-view="web"] .stage{padding:0}
 @media (max-width:700px){.pairgrid{grid-template-columns:1fr;gap:14px}}
 html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 @media print{.art.pair{max-width:6.6in}.pairgrid{gap:.16in}.art.pair .pq{color:#000}}
+
+/* ===== Art viewer: shared frame, tap-to-zoom, carousels (preview) ===== */
+.art.wide{max-width:660px}
+.art.mid{max-width:470px}
+.art .frame{position:relative}
+.zoomable{cursor:zoom-in}
+.zoomable:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.zhint{display:none !important;position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;background:rgba(20,48,31,.78);color:#f3e6c4;font-family:'Cinzel',Georgia,serif;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;opacity:.85;transition:opacity .15s}
+.zhint svg{width:13px;height:13px;display:block}
+.frame:hover .zhint{opacity:1}
+.plate.zoomplate{position:relative}
+.plate .zhint{right:14px;top:14px}
+.art .frame,.plate{cursor:zoom-in}
+
+/* Carousel */
+.art.carousel{max-width:680px}
+.carousel .cv-stage{position:relative;display:grid;align-items:center;touch-action:pan-y}
+.carousel .cv-slide{grid-area:1/1;display:flex;justify-content:center;align-items:center;min-width:0}
+.carousel .cv-slide .frame{display:inline-block;max-width:100%}
+.carousel .cv-slide img{width:auto;max-width:100%;max-height:min(72vh,640px);height:auto;margin:0 auto}
+html[data-view="phone"] .carousel .cv-slide img{max-height:62vh}
+.carousel .cv-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 2px}
+.carousel .cv-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:var(--paper2);color:var(--green);font-size:1.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px;font-family:Georgia,serif}
+.carousel .cv-btn:hover{background:var(--gold2);color:#1b1408}
+.carousel .cv-mid{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:84px}
+.carousel .cv-count{font-family:'Cinzel',Georgia,serif;font-size:.78rem;letter-spacing:.18em;color:var(--muted)}
+.carousel .cv-dots{display:flex;gap:8px}
+.carousel .cv-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);background:transparent;padding:0;cursor:pointer}
+.carousel .cv-dot[aria-selected="true"]{background:var(--gold)}
+.carousel .cv-caps{display:grid;text-align:center}
+.carousel .cv-cap{grid-area:1/1;visibility:hidden}
+.carousel .cv-cap.is-active{visibility:visible}
+.carousel .cv-title{display:block;font-family:'Cinzel',Georgia,serif;font-size:.92rem;letter-spacing:.06em;color:var(--green);font-style:normal;margin:.2em 0 .35em;line-height:1.35}
+.carousel .cv-desc{display:block;font-style:italic;margin:0 0 .45em}
+.carousel .cv-credit{display:block;font-size:.8rem;line-height:1.35;font-style:normal;opacity:.9}
+.art .cv-desc-solo{display:block;font-style:italic;margin:0 0 .45em}
+.art .cv-title-solo{display:block;font-family:'Cinzel',Georgia,serif;font-size:.92rem;letter-spacing:.06em;color:var(--green);font-style:normal;margin:.2em 0 .35em;line-height:1.35}
+.art .cv-credit{display:block;font-size:.8rem;line-height:1.35;font-style:normal;opacity:.9}
+.carousel .cv-slide[hidden]{display:none}
+html:not(.no-js) .carousel .cv-slide:not(.is-active){visibility:hidden}
+.no-js .carousel .cv-slide{grid-area:auto;margin-bottom:14px}
+.no-js .carousel .cv-stage{display:block}
+.no-js .carousel .cv-nav{display:none}
+.no-js .carousel .cv-caps{display:block}
+.no-js .carousel .cv-cap{visibility:visible;margin-bottom:10px}
+.carousel:focus{outline:none}
+.carousel:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(8,14,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:54px 14px 14px;overscroll-behavior:contain}
+.lb[hidden]{display:none}
+.lb-stage{flex:1 1 auto;min-height:0;width:100%;overflow:auto;display:flex;-webkit-overflow-scrolling:touch}
+.lb-stage img{margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;display:block;box-shadow:0 8px 40px rgba(0,0,0,.6);cursor:zoom-in}
+.lb.actual .lb-stage img{max-width:none;max-height:none;cursor:zoom-out}
+.lb-close{position:absolute;top:10px;right:12px;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold2);background:rgba(20,48,31,.9);color:#f3e6c4;font-size:1.6rem;line-height:1;cursor:pointer}
+.lb-cap{flex:0 0 auto;max-width:900px;color:#d9cba8;font-style:italic;font-size:.9rem;line-height:1.4;text-align:center;margin:10px 0 0;padding:0 8px}
+.lb-tip{position:absolute;top:20px;left:16px;color:#d9cba8;font-family:'Cinzel',Georgia,serif;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+body.lb-open{overflow:hidden}
+
+.cv-printcap{display:none}
+@media print{
+  .cv-printcap{display:block;text-align:center;margin-top:.1in}
+  .zhint,.cv-nav,.lb,.lb-tip{display:none !important}
+  .art.wide,.art.mid{max-width:5.2in}
+  .art.carousel{max-width:none !important;break-inside:auto;page-break-inside:auto}
+  .carousel .cv-stage,.carousel .cv-caps{display:block !important}
+  .carousel .cv-slide,.carousel .cv-cap{visibility:visible !important;display:block !important;break-inside:avoid;page-break-inside:avoid;margin:0 auto .25in;max-width:4.6in}
+  .carousel .cv-slide img{max-height:6.2in !important;width:auto !important;max-width:100% !important}
+  .carousel .cv-title,.carousel .cv-title-solo{color:#000}
+  .carousel .cv-slide .frame{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .carousel .cv-caps{display:none !important}
+}
+
+/* ===== Version toggle, 6-Minute Version, section navigation, return pill ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vswitch{text-align:center;padding:30px 20px 6px}
+.vs-seg{display:inline-flex;padding:4px;border:1px solid var(--gold);border-radius:999px;background:var(--paper2);box-shadow:0 1px 0 rgba(168,131,58,.18) inset;max-width:100%}
+.vs-btn{appearance:none;border:0;background:transparent;color:var(--green);font-family:'Cinzel',Georgia,serif;cursor:pointer;border-radius:999px;padding:8px 22px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2;transition:background .18s,color .18s}
+.vs-btn .vs-t{font-size:.86rem;letter-spacing:.09em;text-transform:uppercase}
+.vs-btn .vs-h{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:.8rem;letter-spacing:.02em;color:var(--muted);text-transform:none}
+.vs-btn:hover{background:rgba(201,167,90,.18)}
+.vs-btn[aria-pressed="true"]{background:var(--green);color:#f3e6c4}
+.vs-btn[aria-pressed="true"] .vs-h{color:#d9c48e}
+.vs-btn:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.vs-note{max-width:520px;margin:10px auto 0;font-size:.92rem;font-style:italic;color:var(--muted);line-height:1.4}
+html[data-view="phone"] .vs-btn{padding:8px 14px 7px}
+html[data-view="phone"] .vs-btn .vs-t{font-size:.76rem;letter-spacing:.06em}
+html[data-edition="abridged"] .toc,html[data-edition="abridged"] .layout,html[data-edition="abridged"] .notes,html[data-edition="abridged"] .refs{display:none !important}
+.no-js .abridged[hidden]{display:block}
+.abridged[hidden]{display:none}
+.abridged{max-width:720px;margin:0 auto;padding:26px 40px 10px;font-size:1.12rem}
+html[data-view="phone"] .abridged{padding:20px 24px 6px;font-size:19px;line-height:1.6}
+.abr-head{text-align:center;margin:6px 0 22px}
+.abr-kicker{font-family:'Cinzel',Georgia,serif;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.abr-head h2{margin:0 0 6px}
+.abr-sub{font-style:italic;color:var(--muted);max-width:520px;margin:8px auto 0;font-size:.98rem;line-height:1.45}
+.abr-toc{list-style:none;padding:0;margin:0 auto 10px;max-width:560px}
+.abr-toc li{border-bottom:1px dotted var(--rule)}
+.abr-toc a{display:flex;gap:12px;padding:5px 2px;text-decoration:none;color:var(--ink)}
+.abr-toc a:hover .tt{color:var(--red)}
+.abr-toc .tn{font-family:'Cinzel',Georgia,serif;color:var(--gold);min-width:2.2em;text-align:right;font-size:.9rem}
+.abr-move{padding-top:18px;scroll-margin-top:76px}
+.abr-move h3{font-family:'Cinzel',Georgia,serif;font-weight:500;text-align:center;letter-spacing:.1em;color:var(--green);font-size:1.18rem;margin:26px 0 22px;text-transform:uppercase;line-height:1.4}
+.abr-move h3 .abr-n{color:var(--gold);margin-right:.35em}
+.abridged p{margin:0 0 1em}
+.abr-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;margin:1.4em 0 .4em !important;padding-top:.7em;border-top:1px solid rgba(217,201,163,.55);font-family:'Cinzel',Georgia,serif;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.abr-link{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;padding:4px 2px}
+.abr-link:hover,.abr-link:focus-visible{color:var(--red)}
+.abr-link .ar{color:var(--gold)}
+.abr-art svg{width:15px;height:15px;color:var(--gold);flex:none}
+.abr-sep{color:var(--rule)}
+.abr-end{text-align:center;margin:2.2em 0 0 !important;font-family:'Cinzel',Georgia,serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.abr-end .abr-link{justify-content:center}
+/* section micro-nav */
+.sec,.art,figure.plate,.toc,#contents{scroll-margin-top:70px}
+.snav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px 0;margin:34px auto 6px;padding-top:12px;border-top:1px solid rgba(217,201,163,.5);max-width:420px;font-family:'Cinzel',Georgia,serif;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.snav a{color:var(--muted);opacity:.78;text-decoration:none;padding:5px 12px;position:relative;transition:color .15s,opacity .15s}
+.snav a+a:before{content:"";position:absolute;left:0;top:50%;height:.9em;margin-top:-.45em;border-left:1px solid var(--rule)}
+.snav a:hover,.snav a:focus-visible{color:var(--red);opacity:1}
+html[data-view="phone"] .snav{font-size:.66rem;letter-spacing:.1em}
+html[data-view="phone"] .snav a{padding:6px 9px}
+.totop{text-align:center;margin:26px 0 10px;font-family:'Cinzel',Georgia,serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.totop a{color:var(--muted);opacity:.8;text-decoration:none;padding:6px 10px}
+.totop a:hover,.totop a:focus-visible{color:var(--red);opacity:1}
+.totop-end{margin:6px auto 30px}
+/* return to 6-minute version */
+.ret-inline{display:flex;justify-content:center;margin:0 auto 14px}
+.ret-inline.ret-after{margin:14px auto 4px}
+.ret-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;background:var(--paper2);color:var(--green);font-family:'Cinzel',Georgia,serif;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.ret-pill:hover,.ret-pill:focus-visible{background:var(--gold2);color:#1b1408}
+.ret-float{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:2px;padding:4px 6px 4px 4px;border-radius:999px;background:rgba(20,48,31,.95);border:1px solid var(--gold2);box-shadow:0 6px 22px rgba(0,0,0,.28);max-width:calc(100vw - 24px)}
+.ret-float[hidden]{display:none}
+.ret-float button{appearance:none;border:0;background:transparent;color:#f3e6c4;font-family:'Cinzel',Georgia,serif;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:8px 12px;white-space:nowrap}
+.ret-float button:hover{color:#fff}
+.ret-float .ret-x{font-family:Georgia,serif;font-size:1.2rem;letter-spacing:0;padding:4px 10px;opacity:.75;text-transform:none}
+@media print{
+  .vswitch,.ret-float,.ret-inline,.snav,.totop{display:none !important}
+  .abridged{display:none !important}
+  html[data-edition="abridged"] .toc,html[data-edition="abridged"] .notes,html[data-edition="abridged"] .refs{display:block !important}
+  html[data-edition="abridged"] .layout{display:block !important}
+}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="toolbar" role="region" aria-label="Reading options">
   <div class="in">
     <a class="home" href="/">jimmyprehn.com</a>
@@ -276,7 +417,7 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
     <p class="epi">“The light shineth in darkness; and the darkness comprehended it not.”<span class="a">— John 1:5, KJV</span></p>
   </header>
 
-  <nav class="toc" aria-label="Contents">
+  <nav class="toc" id="contents" aria-label="Contents">
     <h2>Contents</h2>
     <div class="orn" aria-hidden="true">&#10086;</div>
     <ol>
@@ -301,7 +442,15 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
     </ol>
   </nav>
 
-  <div class="layout">
+  <div class="vswitch js-only" id="vswitch">
+    <div class="vs-seg" role="group" aria-label="Choose which version to read">
+      <button type="button" class="vs-btn" id="vs-full" data-set-edition="full" aria-pressed="true" aria-controls="full-essay"><span class="vs-t">The Full Essay</span><span class="vs-h">~45 min read</span></button>
+      <button type="button" class="vs-btn" id="vs-short" data-set-edition="abridged" aria-pressed="false" aria-controls="abridged"><span class="vs-t">The 6-Minute Version</span><span class="vs-h">~6 min read</span></button>
+    </div>
+    <p class="vs-note">Short on time? The 6-minute version keeps the heart of the essay. The full essay holds every section, with the artwork.</p>
+  </div>
+
+  <div class="layout" id="full-essay">
     <aside class="sidetoc" aria-label="Contents">
       <nav>
         <div class="lbl">Contents</div>
@@ -365,6 +514,11 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>And that through this extraordinary inheritance, we should possess the capacity to tell stories.</p>
 <p>Perhaps it is worth considering whether our peculiar human impulse to compose music, write poetry, invent worlds and tell stories is itself something of an inheritance from the One in whose image we were made.</p>
 <p>Perhaps every bedtime story is, in some small and wonderfully ordinary way, an echo of the music by which the world began.</p>
+<nav class="snav" aria-label="Section navigation for Part I">
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s2" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part II</span></a>
+</nav>
 </section>
 <section class="sec" id="s2" aria-labelledby="s2h">
 <h2 id="s2h">II. <span class="ht">What the Firelight Remembered</span></h2>
@@ -397,10 +551,20 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>For a few fleeting moments, the distance between the present and the past becomes strangely permeable.</p>
 <p>We remember with more than our minds.</p>
 <p>We remember with our whole selves.</p>
+<figure class="art wide" id="art-rembrandt">
+<div class="frame"><img src="/the-case-for-santa/img/rembrandt-philosopher-meditation-1600.jpg" srcset="/the-case-for-santa/img/rembrandt-philosopher-meditation-800.jpg 800w, /the-case-for-santa/img/rembrandt-philosopher-meditation-1600.jpg 1600w" sizes="(max-width: 760px) 90vw, 640px" width="1600" height="1372" loading="lazy" decoding="async" alt="Rembrandt&#x27;s The Philosopher in Meditation: an elderly scholar sits alone in thought in a dim vaulted room, lit by a tall arched window on the left; on the right a fire burns in the hearth, and behind him a spiral staircase winds upward into shadow."></div>
+<figcaption><span class="cv-title-solo">Rembrandt, <em>The Philosopher in Meditation</em>, 1632</span><span class="cv-desc-solo">A solitary thinker sits between two lights: the tall window on the left and the hearth fire glowing on the right, while a spiral stair climbs behind him into shadow. It is a picture of the quiet, firelit remembering this section describes, the wisdom a people keeps alive and hands on before it is ever written down.</span><span class="cv-credit">Rembrandt van Rijn, 1632. Musée du Louvre, Paris. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_038.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></figcaption>
+</figure>
 <p>And perhaps this is one of the reasons humanity has so consistently entrusted its most precious knowledge to stories, songs, rituals and celebrations. There are truths we wish our children to carry so deeply within them that mere intellectual agreement seems an insufficient inheritance.</p>
 <p>We want them to remember when they are frightened.</p>
 <p>We want them to remember when they are alone.</p>
 <p>We want them to remember when we are no longer there to remind them.</p>
+<nav class="snav" aria-label="Section navigation for Part II">
+<a href="#s1" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part I</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s3" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part III</span></a>
+</nav>
 </section>
 <section class="sec" id="s3" aria-labelledby="s3h">
 <h2 id="s3h">III. <span class="ht">The Most Likely Story</span></h2>
@@ -410,6 +574,21 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>A probable account.</p>
 <p>The most reasonable telling available to creatures such as ourselves concerning a reality considerably greater than our ability to comprehend it exhaustively.<sup class="en" id="ref3"><a href="#note3" aria-label="Note 3">3</a></sup></p>
 <p>I wonder how much of our modern intellectual life might benefit from recovering something of that humility.</p>
+<figure class="art carousel" id="art-plato" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Plato and the light: two images">
+<div class="cv-stage" aria-live="polite">
+<div class="cv-slide is-active" role="group" aria-roledescription="slide" aria-label="1" data-title="Jan Saenredam after Cornelis van Haarlem, &lt;em&gt;Plato’s Cave&lt;/em&gt; (&lt;em&gt;Antrum Platonicum&lt;/em&gt;), 1604"><div class="frame"><img src="/the-case-for-santa/img/saenredam-platos-cave-2000.jpg" srcset="/the-case-for-santa/img/saenredam-platos-cave-1000.jpg 1000w, /the-case-for-santa/img/saenredam-platos-cave-2000.jpg 2000w" sizes="(max-width: 760px) 86vw, 640px" width="2000" height="1474" loading="lazy" decoding="async" alt="Saenredam&#x27;s engraving Plato&#x27;s Cave: across the top, Latin capitals read LVX VENIT IN MVNDVM ET DILEXERVNT HOMINES MAGIS TENEBRAS QVAM LVCEM, IO. 3.19. On the left, philosophers stand in the light of the cave mouth and point upward and outward; one holds up a round object. In the dark cave on the right, rows of chained people sit facing the back wall, watching shadows, while puppeteers stand on a raised wall holding up figures before a fire and a hanging lantern."></div><div class="cv-printcap" aria-hidden="true"><span class="cv-title">Jan Saenredam after Cornelis van Haarlem, <em>Plato’s Cave</em> (<em>Antrum Platonicum</em>), 1604</span><span class="cv-desc">Plato’s allegory of the cave, engraved. In the darkness on the right, prisoners sit chained, able to see only the shadows thrown on the wall in front of them by puppeteers standing behind a low wall beside a fire, and they take those shadows for reality. On the left, in the daylight at the mouth of the cave, philosophers point upward and outward toward the true light, calling the prisoners to turn around. Across the top the engraver inscribed John 3:19: <span lang="la">“Lux venit in mundum, et dilexerunt homines magis tenebras quam lucem.”</span> “Light is come into the world, and men loved darkness rather than light.” The verse turns Plato’s cave into a picture of the choice at the heart of this essay: whether we will stay among the shadows or turn toward the Light.</span><span class="cv-credit">Engraving, Rijksmuseum, Amsterdam. CC0, via <a href="https://commons.wikimedia.org/wiki/File:Grot_van_Plato,_RP-P-OB-10.544.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. The blank paper margin with later pencil notes is trimmed; the printed plate, including its Latin verses and dedication, is intact.</span></div></div>
+<div class="cv-slide" role="group" aria-roledescription="slide" aria-label="2" data-title="Raphael, &lt;em&gt;The School of Athens&lt;/em&gt;, 1509–11, detail: Plato and Aristotle"><div class="frame"><img src="/the-case-for-santa/img/raphael-school-of-athens-plato-aristotle-804.jpg" width="804" height="1052" loading="lazy" decoding="async" alt="Detail from Raphael&#x27;s School of Athens: the elderly, white-bearded Plato stands at left holding a book labeled Timaeus and pointing upward with his right hand; beside him the younger, dark-bearded Aristotle holds a book labeled Ethica and stretches his left hand forward, palm down, toward the earth."></div><div class="cv-printcap" aria-hidden="true"><span class="cv-title">Raphael, <em>The School of Athens</em>, 1509–11, detail: Plato and Aristotle</span><span class="cv-desc">At the center of Raphael’s fresco, the two philosophers walk together. Plato, the older man on the left, holds the <em>Timaeus</em>, the very book this section opens with, and points upward toward the heavens and the realm of eternal truths. Aristotle, on the right, holds his <em>Ethics</em> and stretches his hand out flat toward the earth, the world of nature and observation that enters in Part IV.</span><span class="cv-credit">Fresco, Stanza della Segnatura, Vatican Palace. Public domain.</span></div></div>
+</div>
+<div class="cv-nav">
+<button type="button" class="cv-btn cv-prev" aria-label="Previous image">&#8249;</button>
+<div class="cv-mid"><span class="cv-count" aria-live="polite">1 / 2</span><div class="cv-dots" role="tablist" aria-label="Choose image"><button type="button" class="cv-dot" role="tab" aria-selected="true" aria-label="Show image 1 of 2"></button><button type="button" class="cv-dot" role="tab" aria-selected="false" aria-label="Show image 2 of 2"></button></div></div>
+<button type="button" class="cv-btn cv-next" aria-label="Next image">&#8250;</button>
+</div>
+<figcaption class="cv-caps">
+<div class="cv-cap is-active"><span class="cv-title">Jan Saenredam after Cornelis van Haarlem, <em>Plato’s Cave</em> (<em>Antrum Platonicum</em>), 1604</span><span class="cv-desc">Plato’s allegory of the cave, engraved. In the darkness on the right, prisoners sit chained, able to see only the shadows thrown on the wall in front of them by puppeteers standing behind a low wall beside a fire, and they take those shadows for reality. On the left, in the daylight at the mouth of the cave, philosophers point upward and outward toward the true light, calling the prisoners to turn around. Across the top the engraver inscribed John 3:19: <span lang="la">“Lux venit in mundum, et dilexerunt homines magis tenebras quam lucem.”</span> “Light is come into the world, and men loved darkness rather than light.” The verse turns Plato’s cave into a picture of the choice at the heart of this essay: whether we will stay among the shadows or turn toward the Light.</span><span class="cv-credit">Engraving, Rijksmuseum, Amsterdam. CC0, via <a href="https://commons.wikimedia.org/wiki/File:Grot_van_Plato,_RP-P-OB-10.544.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. The blank paper margin with later pencil notes is trimmed; the printed plate, including its Latin verses and dedication, is intact.</span></div>
+<div class="cv-cap"><span class="cv-title">Raphael, <em>The School of Athens</em>, 1509–11, detail: Plato and Aristotle</span><span class="cv-desc">At the center of Raphael’s fresco, the two philosophers walk together. Plato, the older man on the left, holds the <em>Timaeus</em>, the very book this section opens with, and points upward toward the heavens and the realm of eternal truths. Aristotle, on the right, holds his <em>Ethics</em> and stretches his hand out flat toward the earth, the world of nature and observation that enters in Part IV.</span><span class="cv-credit">Fresco, Stanza della Segnatura, Vatican Palace. Public domain.</span></div>
+</figcaption>
+</figure>
 <p>We have developed extraordinarily sophisticated methods for investigating the world. We formulate hypotheses, construct mathematical models, develop theories, conduct experiments, establish proofs within formal systems and subject our conclusions to the scrutiny of others.</p>
 <p>These distinctions matter enormously.</p>
 <p>A mathematical theorem follows from a proof within a specified system. A scientific hypothesis must expose itself to the possibility of being wrong. A mature scientific theory may be supported by such an extraordinary convergence of evidence that abandoning it would require an even more extraordinary explanation.</p>
@@ -447,6 +626,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>Or we may tell him about a father who sees his disgraced son approaching from a great distance, gathers up his robes and runs to meet him.</p>
 <p>The story allows us to inhabit a moral reality before we have acquired the language necessary to explain it.</p>
 <p>It gives the imagination somewhere to stand.</p>
+<nav class="snav" aria-label="Section navigation for Part III">
+<a href="#s2" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part II</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s4" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part IV</span></a>
+</nav>
 </section>
 <section class="sec" id="s4" aria-labelledby="s4h">
 <h2 id="s4h">IV. <span class="ht">On the Curious Endurance of True Things</span></h2>
@@ -474,6 +659,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>Here, I think, Tolkien’s Melkor has something important to teach us.</p>
 <p>The discord requires a song.</p>
 <p>And perhaps nowhere in our modern cultural life is that relationship between an original song and its accumulated distortions more visible than in the curious case of an elderly gentleman in a red suit.</p>
+<nav class="snav" aria-label="Section navigation for Part IV">
+<a href="#s3" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part III</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s5" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part V</span></a>
+</nav>
 </section>
 <section class="sec" id="s5" aria-labelledby="s5h">
 <h2 id="s5h">V. <span class="ht">The Bishop Beneath the Beard</span></h2>
@@ -486,7 +677,7 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>It concerns a father who had fallen into poverty and was unable to provide dowries for his three daughters. Their circumstances threatened to deprive them of security and expose them to exploitation.</p>
 <p>Nicholas, learning of their distress, is said to have approached their home under cover of darkness and secretly provided gold sufficient to change their circumstances.</p>
 <p>According to various tellings, the gift was repeated until all three daughters had been provided for.<sup class="en" id="ref4"><a href="#note4" aria-label="Note 4">4</a></sup></p>
-<figure class="art">
+<figure class="art" id="art-nicholas">
 <div class="frame"><img src="/the-case-for-santa/img/nicholas-window-bicci-indianapolis-1600.jpg" srcset="/the-case-for-santa/img/nicholas-window-bicci-indianapolis-900.jpg 900w, /the-case-for-santa/img/nicholas-window-bicci-indianapolis-1600.jpg 1600w" sizes="(max-width: 760px) 90vw, 560px" width="1600" height="885" loading="lazy" alt="Saint Nicholas, haloed, stands outside at night and reaches through a small window of a house, while inside the impoverished father and his three daughters sit asleep."></div>
 <figcaption>Bicci di Lorenzo, <em>Scene from the Legend of St. Nicholas</em>, c. 1400–10. Nicholas secretly leaves gold through the window while the father and his three daughters sleep. Indianapolis Museum of Art at Newfields. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Bicci_di_Lorenzo_-_Scene_from_the_Legend_of_St._Nicholas_-_2010.41_-_Indianapolis_Museum_of_Art.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</figcaption>
 </figure>
@@ -521,6 +712,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>The anonymous gift acquired a suggested retail price.</p>
 <p>And the man who gave to children because they were vulnerable became the administrator of an elaborate system in which children receive merchandise according to the quality of their behavior.</p>
 <p>Somewhere along the way, Melkor seems to have gotten his hands on the Christmas music.</p>
+<nav class="snav" aria-label="Section navigation for Part V">
+<a href="#s4" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part IV</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s6" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part VI</span></a>
+</nav>
 </section>
 <section class="sec" id="s6" aria-labelledby="s6h">
 <h2 id="s6h">VI. <span class="ht">A Rather Large Red Herring</span></h2>
@@ -574,6 +771,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>I would hardly make Santa Claus a hill upon which to die.</p>
 <p>There is, after all, another hill considerably more important to the Christian story.</p>
 <p>What interests me is whether, when the time comes for the childhood account to yield to a more mature understanding, we have something beautiful enough to offer in its place.</p>
+<nav class="snav" aria-label="Section navigation for Part VI">
+<a href="#s5" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part V</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s7" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part VII</span></a>
+</nav>
 </section>
 <section class="sec" id="s7" aria-labelledby="s7h">
 <h2 id="s7h">VII. <span class="ht">Always Winter and Never Christmas</span></h2>
@@ -628,6 +831,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>The child is born into a world that will eventually crucify Him.</p>
 <p>And if we are going to invite Santa Claus into the Christian imagination, perhaps we ought to allow him to learn something of the Deeper Magic.</p>
 <p>Perhaps the most Christian thing we could do for Santa is persuade him to tear up the naughty list.</p>
+<nav class="snav" aria-label="Section navigation for Part VII">
+<a href="#s6" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part VI</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s8" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part VIII</span></a>
+</nav>
 </section>
 <section class="sec" id="s8" aria-labelledby="s8h">
 <h2 id="s8h">VIII. <span class="ht">Where Moth and Rust Cannot Reach</span></h2>
@@ -649,6 +858,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>How does eternity enter an ordinary Tuesday afternoon?</p>
 <p>How does heaven get into the house?</p>
 <p>For that, I would like to tell you another Christmas story.</p>
+<nav class="snav" aria-label="Section navigation for Part VIII">
+<a href="#s7" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part VII</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s9" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part IX</span></a>
+</nav>
 </section>
 <section class="sec" id="s9" aria-labelledby="s9h">
 <h2 id="s9h">IX. <span class="ht">One Dollar and Eighty-Seven Cents</span></h2>
@@ -737,6 +952,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>How does one lay up treasure in heaven?</p>
 <p>Perhaps sometimes it begins by discovering something on earth we are willing to surrender for the sake of another.</p>
 <div class="orn break" aria-hidden="true">&#10086;</div>
+<nav class="snav" aria-label="Section navigation for Part IX">
+<a href="#s8" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part VIII</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s10" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part X</span></a>
+</nav>
 </section>
 <section class="sec" id="s10" aria-labelledby="s10h">
 <h2 id="s10h">X. <span class="ht">The Christmas That Money Cannot Buy</span></h2>
@@ -756,6 +977,23 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>Then he experiences positively childish delight at the prospect of concealing his identity.</p>
 <blockquote><p>“He sha’n’t know who sends it.”</p><footer class="attrib">— Charles Dickens, <em>A Christmas Carol</em>, Stave Five<sup class="en" id="ref8"><a href="#note8" aria-label="Note 8">8</a></sup></footer></blockquote>
 <p>Somewhere in Victorian London, the old bishop of Myra must have been smiling.</p>
+<figure class="art carousel" id="art-carol" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="A Christmas Carol: three illustrations">
+<div class="cv-stage" aria-live="polite">
+<div class="cv-slide is-active" role="group" aria-roledescription="slide" aria-label="1" data-title="Arthur Rackham, &lt;em&gt;A Christmas Carol&lt;/em&gt;, 1915: “Old Scratch has got his own at last”"><div class="frame"><img src="/the-case-for-santa/img/rackham-old-scratch-1915-1400.jpg" srcset="/the-case-for-santa/img/rackham-old-scratch-1915-700.jpg 700w, /the-case-for-santa/img/rackham-old-scratch-1915-1400.jpg 1400w" sizes="(max-width: 760px) 80vw, 440px" width="1400" height="2033" loading="lazy" decoding="async" alt="Arthur Rackham&#x27;s illustration: on the left a gaunt old man in black clutches two heavy money bags to his chest; on the right a huge grinning devil with horns, a red beard and goat legs holds a pitchfork. In the foreground two tiny gentlemen in top hats and coats shake hands on a cobbled street."></div><div class="cv-printcap" aria-hidden="true"><span class="cv-title">Arthur Rackham, <em>A Christmas Carol</em>, 1915: “Old Scratch has got his own at last”</span><span class="cv-desc">The colour plate Dickens’s 1915 edition places facing the businessmen who meet after a rich man’s death and say, “Old Scratch has got his own at last, hey?” Rackham shows a gaunt old man clutching his money bags while the devil, Old Scratch, grins and crooks a finger at him; below, two tiny gentlemen in top hats shake hands, as casually as the men in the street who shrug off the death. It is the miser of this section, a life organized around keeping wealth.</span><span class="cv-credit">Arthur Rackham, 1915. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:A_Christmas_Carol-Rackham-149.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div></div>
+<div class="cv-slide" role="group" aria-roledescription="slide" aria-label="2" data-title="John Leech, &lt;em&gt;Ignorance and Want&lt;/em&gt;, 1843"><div class="frame"><img src="/the-case-for-santa/img/leech-ignorance-and-want-1843-1282.jpg" srcset="/the-case-for-santa/img/leech-ignorance-and-want-1843-700.jpg 700w, /the-case-for-santa/img/leech-ignorance-and-want-1843-1282.jpg 1282w" sizes="(max-width: 760px) 80vw, 400px" width="1282" height="1644" loading="lazy" decoding="async" alt="John Leech&#x27;s Ignorance and Want: the tall, robed Ghost of Christmas Present stands in a ruined street and looks down at two ragged, wolfish children, a boy and a girl, huddled at his feet. The caption beneath reads IGNORANCE AND WANT."></div><div class="cv-printcap" aria-hidden="true"><span class="cv-title">John Leech, <em>Ignorance and Want</em>, 1843</span><span class="cv-desc">The Ghost of Christmas Present draws back his robe to reveal two wretched children clinging beneath it, a boy and a girl he names Ignorance and Want. It is Dickens’s stark warning about what indifference to other people leaves behind, and it leads straight into the next section, “The Child Who Receives Less.”</span><span class="cv-credit">John Leech, 1843. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:%22Ignorance_and_Want%22_by_John_Leech.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div></div>
+<div class="cv-slide" role="group" aria-roledescription="slide" aria-label="3" data-title="John Leech, &lt;em&gt;Mr. Fezziwig’s Ball&lt;/em&gt;, 1843"><div class="frame"><img src="/the-case-for-santa/img/leech-mr-fezziwigs-ball-1843-1269.jpg" srcset="/the-case-for-santa/img/leech-mr-fezziwigs-ball-1843-700.jpg 700w, /the-case-for-santa/img/leech-mr-fezziwigs-ball-1843-1269.jpg 1269w" sizes="(max-width: 760px) 80vw, 400px" width="1269" height="1924" loading="lazy" decoding="async" alt="John Leech&#x27;s Mr. Fezziwig&#x27;s Ball: in a warehouse hung with mistletoe, Mr. and Mrs. Fezziwig dance hand in hand while clerks, apprentices and guests look on, with a fiddler playing from a raised desk. The caption beneath reads Mr. Fezziwig&#x27;s Ball."></div><div class="cv-printcap" aria-hidden="true"><span class="cv-title">John Leech, <em>Mr. Fezziwig’s Ball</em>, 1843</span><span class="cv-desc">The young Scrooge remembers his old employer’s Christmas party, where Mr. and Mrs. Fezziwig dance among their apprentices under the mistletoe. Fezziwig spent very little, yet gave his workers a night of joy: the generous, shared Christmas that money cannot buy, and the turn this section makes from hoarding to giving.</span><span class="cv-credit">John Leech, frontispiece to <em>A Christmas Carol</em>, 1843. British Library. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Mr_Fezziwig%27s_Ball_-_A_Christmas_Carol_(1843),_frontispiece_-_BL.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div></div>
+</div>
+<div class="cv-nav">
+<button type="button" class="cv-btn cv-prev" aria-label="Previous image">&#8249;</button>
+<div class="cv-mid"><span class="cv-count" aria-live="polite">1 / 3</span><div class="cv-dots" role="tablist" aria-label="Choose image"><button type="button" class="cv-dot" role="tab" aria-selected="true" aria-label="Show image 1 of 3"></button><button type="button" class="cv-dot" role="tab" aria-selected="false" aria-label="Show image 2 of 3"></button><button type="button" class="cv-dot" role="tab" aria-selected="false" aria-label="Show image 3 of 3"></button></div></div>
+<button type="button" class="cv-btn cv-next" aria-label="Next image">&#8250;</button>
+</div>
+<figcaption class="cv-caps">
+<div class="cv-cap is-active"><span class="cv-title">Arthur Rackham, <em>A Christmas Carol</em>, 1915: “Old Scratch has got his own at last”</span><span class="cv-desc">The colour plate Dickens’s 1915 edition places facing the businessmen who meet after a rich man’s death and say, “Old Scratch has got his own at last, hey?” Rackham shows a gaunt old man clutching his money bags while the devil, Old Scratch, grins and crooks a finger at him; below, two tiny gentlemen in top hats shake hands, as casually as the men in the street who shrug off the death. It is the miser of this section, a life organized around keeping wealth.</span><span class="cv-credit">Arthur Rackham, 1915. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:A_Christmas_Carol-Rackham-149.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div>
+<div class="cv-cap"><span class="cv-title">John Leech, <em>Ignorance and Want</em>, 1843</span><span class="cv-desc">The Ghost of Christmas Present draws back his robe to reveal two wretched children clinging beneath it, a boy and a girl he names Ignorance and Want. It is Dickens’s stark warning about what indifference to other people leaves behind, and it leads straight into the next section, “The Child Who Receives Less.”</span><span class="cv-credit">John Leech, 1843. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:%22Ignorance_and_Want%22_by_John_Leech.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div>
+<div class="cv-cap"><span class="cv-title">John Leech, <em>Mr. Fezziwig’s Ball</em>, 1843</span><span class="cv-desc">The young Scrooge remembers his old employer’s Christmas party, where Mr. and Mrs. Fezziwig dance among their apprentices under the mistletoe. Fezziwig spent very little, yet gave his workers a night of joy: the generous, shared Christmas that money cannot buy, and the turn this section makes from hoarding to giving.</span><span class="cv-credit">John Leech, frontispiece to <em>A Christmas Carol</em>, 1843. British Library. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Mr_Fezziwig%27s_Ball_-_A_Christmas_Carol_(1843),_frontispiece_-_BL.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div>
+</figcaption>
+</figure>
 <p>And then there is George Bailey.</p>
 <p>Frank Capra’s <em>It’s a Wonderful Life</em>, starring Jimmy Stewart, gives us a man whose life appears, by the conventional accounting of success, to have fallen desperately short of his aspirations.</p>
 <p>George dreams of travel, adventure, education and the construction of magnificent things.</p>
@@ -787,6 +1025,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>When we watch two impoverished young lovers discover that their greatest treasure has been sitting across the kitchen table all along.</p>
 <p>The enduring achievement of these stories is their ability to rearrange our understanding of wealth.</p>
 <p>And occasionally, if we are willing, to rearrange the manner in which we live.</p>
+<nav class="snav" aria-label="Section navigation for Part X">
+<a href="#s9" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part IX</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s11" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part XI</span></a>
+</nav>
 </section>
 <section class="sec" id="s11" aria-labelledby="s11h">
 <h2 id="s11h">XI. <span class="ht">The Child Who Receives Less</span></h2>
@@ -823,6 +1067,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>The beauty of Nicholas’s generosity was that the gold was real.</p>
 <p>And the beauty of the Incarnation is that God entered a world in which people actually get hungry, cold, frightened, sick and tired.</p>
 <p>Christian love ought to possess the courage to become equally concrete.</p>
+<nav class="snav" aria-label="Section navigation for Part XI">
+<a href="#s10" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part X</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s12" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part XII</span></a>
+</nav>
 </section>
 <section class="sec" id="s12" aria-labelledby="s12h">
 <h2 id="s12h">XII. <span class="ht">The Myth That Became Fact</span></h2>
@@ -864,6 +1114,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>The One who scattered the stars across the heavens has placed Himself in the arms of a young woman who must feed Him, comfort Him, protect Him and carry Him home.</p>
 <p>The infinite has made Himself small enough to be held.</p>
 <p>And the gift that God gives the world is Himself.</p>
+<nav class="snav" aria-label="Section navigation for Part XII">
+<a href="#s11" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part XI</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s13" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part XIII</span></a>
+</nav>
 </section>
 <section class="sec" id="s13" aria-labelledby="s13h">
 <h2 id="s13h">XIII. <span class="ht">Preparing the Way</span></h2>
@@ -873,7 +1129,7 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>His vocation is fundamentally one of directing attention beyond himself.</p>
 <p>When his own disciples become concerned about the increasing prominence of Jesus, John offers one of the most beautiful summaries of faithful ministry anywhere in Scripture.</p>
 <blockquote><p>“He must increase, but I must decrease.”</p><footer class="attrib">— John 3:30, KJV</footer></blockquote>
-<figure class="art pair">
+<figure class="art pair" id="art-grunewald">
 <div class="pairgrid">
 <div class="pcell"><div class="frame"><img src="/the-case-for-santa/img/grunewald-crucifixion-whole-1400.jpg" srcset="/the-case-for-santa/img/grunewald-crucifixion-whole-700.jpg 700w, /the-case-for-santa/img/grunewald-crucifixion-whole-1400.jpg 1400w" sizes="(max-width: 700px) 90vw, 280px" width="1400" height="1528" loading="lazy" alt="Grünewald's Crucifixion panel of the Isenheim Altarpiece: Christ on the cross, Mary swooning into the arms of John the Evangelist at left, and at right John the Baptist with a lamb, pointing to the cross, with red Latin words beside his hand."></div><p class="plabel">The whole scene</p></div>
 <div class="pcell"><div class="frame"><img src="/the-case-for-santa/img/grunewald-john-baptist-detail-2000.jpg" srcset="/the-case-for-santa/img/grunewald-john-baptist-detail-1000.jpg 1000w, /the-case-for-santa/img/grunewald-john-baptist-detail-2000.jpg 2000w" sizes="(max-width: 700px) 90vw, 380px" width="2000" height="1522" loading="lazy" alt="Detail: John the Baptist, red-robed and bearded, points with his long index finger toward the cross. Beside his hand the red Latin inscription reads ILLVM OPORTET CRESCERE, ME AVTEM MINVI."></div><p class="plabel">John the Baptist points to the Cross</p></div>
@@ -901,6 +1157,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>Santa decreases.</p>
 <p>Christ increases.</p>
 <p>And the child begins to understand what it means to participate in the generosity of God.</p>
+<nav class="snav" aria-label="Section navigation for Part XIII">
+<a href="#s12" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part XII</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s14" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part XIV</span></a>
+</nav>
 </section>
 <section class="sec" id="s14" aria-labelledby="s14h">
 <h2 id="s14h">XIV. <span class="ht">The Night a Child Becomes Santa Claus</span></h2>
@@ -974,6 +1236,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>The child has crossed a threshold.</p>
 <p>For years, he had wondered how Santa Claus managed to visit so many houses in a single night.</p>
 <p>Now, perhaps, he is beginning to understand.</p>
+<nav class="snav" aria-label="Section navigation for Part XIV">
+<a href="#s13" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part XIII</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s15" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part XV</span></a>
+</nav>
 </section>
 <section class="sec" id="s15" aria-labelledby="s15h">
 <h2 id="s15h">XV. <span class="ht">The Story We Leave Behind</span></h2>
@@ -1023,6 +1291,12 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p>There are truths that must be lived before their full meaning becomes intelligible to us.</p>
 <p>There are gifts whose value becomes apparent only after we have given them away.</p>
 <p>There are stories whose deepest chapters remain closed to us until we discover that we have been invited to participate in their telling.</p>
+<nav class="snav" aria-label="Section navigation for Part XV">
+<a href="#s14" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part XIV</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+<a href="#s16" rel="next">Next <span aria-hidden="true">&rarr;</span><span class="sr">: Part XVI</span></a>
+</nav>
 </section>
 <section class="sec" id="s16" aria-labelledby="s16h">
 <h2 id="s16h">XVI. <span class="ht">The Music Goes On</span></h2>
@@ -1053,6 +1327,23 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <blockquote><p>“Glory to God in the highest, and on earth peace, good will toward men.”</p><footer class="attrib">— Luke 2:14, KJV</footer></blockquote>
 <p>The ancient music has returned.</p>
 <p>Or perhaps, for one extraordinary evening, a handful of ordinary shepherds were permitted to hear what had been there all along.</p>
+<figure class="art carousel" id="art-nativity" data-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="The Nativity: three paintings">
+<div class="cv-stage" aria-live="polite">
+<div class="cv-slide is-active" role="group" aria-roledescription="slide" aria-label="1" data-title="Geertgen tot Sint Jans, &lt;em&gt;The Nativity at Night&lt;/em&gt;, c. 1490"><div class="frame"><img src="/the-case-for-santa/img/geertgen-nativity-at-night-1500.jpg" srcset="/the-case-for-santa/img/geertgen-nativity-at-night-750.jpg 750w, /the-case-for-santa/img/geertgen-nativity-at-night-1500.jpg 1500w" sizes="(max-width: 760px) 80vw, 440px" width="1500" height="2023" loading="lazy" decoding="async" alt="Geertgen tot Sint Jans, The Nativity at Night: in a dark stable the newborn Christ lies on the ground radiating light, while Mary kneels beside him and angels gather around; through an opening at the upper left, angels appear to shepherds on a hillside, and an ox and donkey stand nearby."></div><div class="cv-printcap" aria-hidden="true"><span class="cv-title">Geertgen tot Sint Jans, <em>The Nativity at Night</em>, c. 1490</span><span class="cv-desc">The newborn Christ lies on the ground of a dark stable, and the light comes from the Child himself, falling on Mary and the angels kneeling around him. In the small scene at the upper left, angels bring the news to shepherds on the hillside: the night heaven filled once again with praise.</span><span class="cv-credit">Oil on panel, National Gallery, London. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Geertgen_tot_Sint_Jans_-_Nativity,_at_Night_-_WGA08514.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div></div>
+<div class="cv-slide" role="group" aria-roledescription="slide" aria-label="2" data-title="Georges de La Tour, &lt;em&gt;The Newborn&lt;/em&gt;, c. 1640s"><div class="frame"><img src="/the-case-for-santa/img/latour-the-newborn-1600.jpg" srcset="/the-case-for-santa/img/latour-the-newborn-800.jpg 800w, /the-case-for-santa/img/latour-the-newborn-1600.jpg 1600w" sizes="(max-width: 760px) 86vw, 640px" width="1600" height="1318" loading="lazy" decoding="async" alt="Georges de La Tour, The Newborn: in near darkness a woman in a red dress holds a swaddled newborn whose face is lit by a single candle, shielded by the hand of a second woman leaning close beside her."></div><div class="cv-printcap" aria-hidden="true"><span class="cv-title">Georges de La Tour, <em>The Newborn</em>, c. 1640s</span><span class="cv-desc">A mother holds her swaddled newborn close while another woman shields a single candle with her hand. Almost nothing else is visible in the darkness, so the whole painting rests on one small, lit face: a quiet picture of the Gift given in the night.</span><span class="cv-credit">Oil on canvas, Musée des Beaux-Arts de Rennes. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div></div>
+<div class="cv-slide" role="group" aria-roledescription="slide" aria-label="3" data-title="Gerrit van Honthorst, &lt;em&gt;Adoration of the Shepherds&lt;/em&gt;, c. 1622"><div class="frame"><img src="/the-case-for-santa/img/honthorst-adoration-of-the-shepherds-1600.jpg" srcset="/the-case-for-santa/img/honthorst-adoration-of-the-shepherds-800.jpg 800w, /the-case-for-santa/img/honthorst-adoration-of-the-shepherds-1600.jpg 1600w" sizes="(max-width: 760px) 86vw, 640px" width="1600" height="1314" loading="lazy" decoding="async" alt="Honthorst&#x27;s Adoration of the Shepherds: in a dark stable Mary, in a straw hat, lifts the cloth from the manger to show the Christ child, who lights the faces around him; shepherds crowd in from the left, one pointing upward, while Joseph stands at the right and an ox looks on from the lower left."></div><div class="cv-printcap" aria-hidden="true"><span class="cv-title">Gerrit van Honthorst, <em>Adoration of the Shepherds</em>, c. 1622</span><span class="cv-desc">Mary lifts the cloth from the manger, and the light of the Christ child falls on the faces of the shepherds gathered around him, one of them pointing upward toward heaven. Ordinary shepherds, allowed for one night to see and hear what had been there all along.</span><span class="cv-credit">Oil on canvas, c. 1622. Pomeranian State Museum, Greifswald. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_(1622).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div></div>
+</div>
+<div class="cv-nav">
+<button type="button" class="cv-btn cv-prev" aria-label="Previous image">&#8249;</button>
+<div class="cv-mid"><span class="cv-count" aria-live="polite">1 / 3</span><div class="cv-dots" role="tablist" aria-label="Choose image"><button type="button" class="cv-dot" role="tab" aria-selected="true" aria-label="Show image 1 of 3"></button><button type="button" class="cv-dot" role="tab" aria-selected="false" aria-label="Show image 2 of 3"></button><button type="button" class="cv-dot" role="tab" aria-selected="false" aria-label="Show image 3 of 3"></button></div></div>
+<button type="button" class="cv-btn cv-next" aria-label="Next image">&#8250;</button>
+</div>
+<figcaption class="cv-caps">
+<div class="cv-cap is-active"><span class="cv-title">Geertgen tot Sint Jans, <em>The Nativity at Night</em>, c. 1490</span><span class="cv-desc">The newborn Christ lies on the ground of a dark stable, and the light comes from the Child himself, falling on Mary and the angels kneeling around him. In the small scene at the upper left, angels bring the news to shepherds on the hillside: the night heaven filled once again with praise.</span><span class="cv-credit">Oil on panel, National Gallery, London. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Geertgen_tot_Sint_Jans_-_Nativity,_at_Night_-_WGA08514.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div>
+<div class="cv-cap"><span class="cv-title">Georges de La Tour, <em>The Newborn</em>, c. 1640s</span><span class="cv-desc">A mother holds her swaddled newborn close while another woman shields a single candle with her hand. Almost nothing else is visible in the darkness, so the whole painting rests on one small, lit face: a quiet picture of the Gift given in the night.</span><span class="cv-credit">Oil on canvas, Musée des Beaux-Arts de Rennes. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Georges_de_La_Tour_-_Newlyborn_infant_-_Mus%C3%A9e_des_Beaux-Arts_de_Rennes.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div>
+<div class="cv-cap"><span class="cv-title">Gerrit van Honthorst, <em>Adoration of the Shepherds</em>, c. 1622</span><span class="cv-desc">Mary lifts the cloth from the manger, and the light of the Christ child falls on the faces of the shepherds gathered around him, one of them pointing upward toward heaven. Ordinary shepherds, allowed for one night to see and hear what had been there all along.</span><span class="cv-credit">Oil on canvas, c. 1622. Pomeranian State Museum, Greifswald. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_(1622).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</span></div>
+</figcaption>
+</figure>
 <p>And now the invitation has come to us.</p>
 <p>To take the small and particular gifts entrusted to our care, our time, our imaginations, our resources, our stories, our homes, our hands and our remarkably imperfect voices, and offer them in participation with that great and ancient composition.</p>
 <p>To sing something beautiful into the life of another human being.</p>
@@ -1079,10 +1370,126 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
 <p class="closing"><em>And the Word became flesh.</em></p>
 <p class="closing"><em>And the Gift was given.</em></p>
 <p class="merry"><strong>Merry Christmas.</strong></p>
+<nav class="snav" aria-label="Section navigation for Part XVI">
+<a href="#s15" rel="prev"><span aria-hidden="true">&larr;</span> Prev<span class="sr">: Part XV</span></a>
+<a href="#contents" data-contents>Contents</a>
+<a href="#top" data-top><span aria-hidden="true">&uarr;</span> Top</a>
+</nav>
 </section>
     </div>
   </div>
 
+  <section class="abridged" id="abridged" aria-labelledby="abrh" hidden>
+    <header class="abr-head">
+      <p class="abr-kicker">The Deeper Magic of Christmas</p>
+      <h2 id="abrh">The 6-Minute Version</h2>
+      <div class="orn" aria-hidden="true">&#10086; &#10022; &#10086;</div>
+      <p class="abr-sub">The whole essay in eight short movements, about a six-minute read. Each movement links to its full sections and to the artwork in the full essay.</p>
+    </header>
+    <ol class="abr-toc" aria-label="Movements">
+      <li><a href="#abridged-m1"><span class="tn">I</span><span class="tt">In the Beginning, There Was a Song</span></a></li>
+      <li><a href="#abridged-m2"><span class="tn">II</span><span class="tt">A Likely Story, and Why Myths Last</span></a></li>
+      <li><a href="#abridged-m3"><span class="tn">III</span><span class="tt">The Bishop Beneath the Beard</span></a></li>
+      <li><a href="#abridged-m4"><span class="tn">IV</span><span class="tt">A Rather Large Red Herring</span></a></li>
+      <li><a href="#abridged-m5"><span class="tn">V</span><span class="tt">Always Winter, and the Deeper Magic</span></a></li>
+      <li><a href="#abridged-m6"><span class="tn">VI</span><span class="tt">The Christmas That Money Cannot Buy</span></a></li>
+      <li><a href="#abridged-m7"><span class="tn">VII</span><span class="tt">The Myth That Became Fact, and Preparing the Way</span></a></li>
+      <li><a href="#abridged-m8"><span class="tn">VIII</span><span class="tt">The Night a Child Becomes Santa Claus, and the Music Goes On</span></a></li>
+    </ol>
+    <section class="abr-move" id="abridged-m1" aria-labelledby="abridged-m1h">
+      <h3 id="abridged-m1h"><span class="abr-n">I.</span> In the Beginning, There Was a Song</h3>
+      <p class="first">Before there were children listening for the sound of sleigh bells upon snow-covered rooftops, before there were shepherds keeping watch over their flocks by night, before there were kings and kingdoms, temples and towers, poets and philosophers, before there was even an ear with which to hear or a tongue with which to sing, there was, according to some of the oldest and most beautiful traditions of human imagination, a song.</p>
+      <p>In Tolkien’s <em>Silmarillion</em>, the Ainur weave a magnificent harmony. Then Melkor weaves discord into the music. Yet Ilúvatar rises and introduces another theme. And then another.</p>
+      <p>Evil may introduce itself into the music of the world. It may even become, for a time, the loudest thing we hear. But it does not possess the authority to determine how the song will end.</p>
+      <p>Long before books, everything a people knew had to survive the winter in the memories of those seated around a fire. In short, you might tell a story.</p>
+      <p class="abr-actions"><a class="abr-link abr-read" href="#s1" data-from="abridged-m1" data-jump="s1"><span>Read Parts I and II in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a><span class="abr-sep" aria-hidden="true">&middot;</span><a class="abr-link abr-art" href="#art-rembrandt" data-from="abridged-m1" data-jump="art-rembrandt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4.5 17.5l5-5 3.4 3.4 2.6-2.4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>View artwork in Part II</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+    </section>
+    <section class="abr-move" id="abridged-m2" aria-labelledby="abridged-m2h">
+      <h3 id="abridged-m2h"><span class="abr-n">II.</span> A Likely Story, and Why Myths Last</h3>
+      <p class="first">Plato’s <em>Timaeus</em> calls its account of the universe an <em>eikōs mythos</em>. A likely story.</p>
+      <p>But I wonder whether we have sometimes confused the limits of a particular instrument with the limits of existence itself. A microscope is a magnificent instrument. I would hesitate to employ one to determine whether I have been a good father.</p>
+      <p>We may spend an afternoon defining courage. Or we may follow a frightened little hobbit into Mordor. It gives the imagination somewhere to stand.</p>
+      <p>We have developed a rather unfortunate habit of using the word myth as a synonym for falsehood. Certain stories endure because they have somehow anticipated us.</p>
+      <p>The discord requires a song.</p>
+      <p class="abr-actions"><a class="abr-link abr-read" href="#s3" data-from="abridged-m2" data-jump="s3"><span>Read Parts III and IV in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a><span class="abr-sep" aria-hidden="true">&middot;</span><a class="abr-link abr-art" href="#art-plato" data-from="abridged-m2" data-jump="art-plato"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4.5 17.5l5-5 3.4 3.4 2.6-2.4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>View artwork in Part III</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+    </section>
+    <section class="abr-move" id="abridged-m3" aria-labelledby="abridged-m3h">
+      <h3 id="abridged-m3h"><span class="abr-n">III.</span> The Bishop Beneath the Beard</h3>
+      <p class="first">Before there was a North Pole workshop, there was a city called Myra. Nicholas, a Christian bishop, learned of a father too poor to provide dowries for his three daughters. He is said to have come under cover of darkness and secretly left gold enough to change their circumstances.</p>
+      <p>Why hide? He disappears. He leaves the gold and takes his reputation home with him.</p>
+      <p>Over the centuries, that anonymous gift gathered new names and eventually the red-suited Santa of the soda advertisements.</p>
+      <p>The bishop who surrendered recognition became a brand. The anonymous gift acquired a suggested retail price.</p>
+      <p>Somewhere along the way, Melkor seems to have gotten his hands on the Christmas music.</p>
+      <p class="abr-actions"><a class="abr-link abr-read" href="#s5" data-from="abridged-m3" data-jump="s5"><span>Read Part V in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a><span class="abr-sep" aria-hidden="true">&middot;</span><a class="abr-link abr-art" href="#art-nicholas" data-from="abridged-m3" data-jump="art-nicholas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4.5 17.5l5-5 3.4 3.4 2.6-2.4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>View artwork in Part V</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+    </section>
+    <section class="abr-move" id="abridged-m4" aria-labelledby="abridged-m4h">
+      <h3 id="abridged-m4h"><span class="abr-n">IV.</span> A Rather Large Red Herring</h3>
+      <p class="first">But Jimmy, isn't it simply wrong to lie to your children?</p>
+      <p>It is a fair question. I’ll admit, an Arctic workshop and a sleigh pulled by flying reindeer make for a rather extraordinary claim. I will concede that the empirical case presents certain difficulties.</p>
+      <p>But consider the child who lies awake on Christmas Eve, listening. He learns, perhaps for the first time, that something wonderful might be happening on his behalf while he sleeps. The courage to hope for something that has not yet arrived.</p>
+      <p>But there is a difference between inviting a child into the imaginative life of a family and making the preservation of a fiction more important than the preservation of that child’s trust. When a child earnestly asks for the truth, there is something sacred about the moment. We ought to honor it.</p>
+      <p>What interests me is whether, when the time comes for the childhood account to yield to a more mature understanding, we have something beautiful enough to offer in its place.</p>
+      <p class="abr-actions"><a class="abr-link abr-read" href="#s6" data-from="abridged-m4" data-jump="s6"><span>Read Part VI in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+    </section>
+    <section class="abr-move" id="abridged-m5" aria-labelledby="abridged-m5h">
+      <h3 id="abridged-m5h"><span class="abr-n">V.</span> Always Winter, and the Deeper Magic</h3>
+      <p class="first">In C.S. Lewis’s Narnia, the White Witch has brought the land under a terrible enchantment. Always winter and never Christmas.</p>
+      <p>Then, as Aslan draws near, Father Christmas arrives with gifts for the children. What might I give this child that will help him become the person he was created to be? And what might I give that costs me more than money? My attention. My patience. An uninterrupted afternoon.</p>
+      <p>But Edmund, the traitor, is saved when Aslan offers himself in his place and is killed upon the Stone Table. The Stone Table breaks. And in the first light of morning, Aslan stands before them alive.</p>
+      <p>The commercial Santa keeps a moral ledger. It is a theology of works with excellent seasonal merchandising. But God comes to us while we are still sinners.</p>
+      <p>Perhaps the most Christian thing we could do for Santa is persuade him to tear up the naughty list.</p>
+      <p>For that, I would like to tell you another Christmas story.</p>
+      <p class="abr-actions"><a class="abr-link abr-read" href="#s7" data-from="abridged-m5" data-jump="s7"><span>Read Parts VII and VIII in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+    </section>
+    <section class="abr-move" id="abridged-m6" aria-labelledby="abridged-m6h">
+      <h3 id="abridged-m6h"><span class="abr-n">VI.</span> The Christmas That Money Cannot Buy</h3>
+      <p class="first">Della and Jim were young, deeply in love, and poor. All Della had saved was one dollar and eighty-seven cents.</p>
+      <p>So Della sold her beautiful hair to buy Jim a platinum chain for his treasured watch. Jim, it turned out, had sold the watch to buy Della the jeweled combs she had long admired.</p>
+      <p>The economic transaction is a disaster. The revelation is magnificent.</p>
+      <p>Then there is Scrooge, who wakes on Christmas morning and secretly sends the Cratchits an enormous turkey. And there is George Bailey, who believed his life had fallen short, until his neighbors arrived with their savings. The man who believed himself bankrupt discovers that he has been storing treasure in places his accounting ledgers were never designed to record.</p>
+      <p>There is, however, one child I cannot leave out of this Christmas story. Santa brought his classmate a new bicycle. Santa brought him a pair of socks. Was I not good enough?</p>
+      <p>If the story of Santa Claus communicates to those children that wealth is evidence of goodness and scarcity evidence of moral deficiency, then we have wandered a very long way from the house in Myra.</p>
+      <p>The family facing eviction may indeed need hope. They may also need the rent. The beauty of Nicholas’s generosity was that the gold was real.</p>
+      <p class="abr-actions"><a class="abr-link abr-read" href="#s9" data-from="abridged-m6" data-jump="s9"><span>Read Parts IX, X and XI in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a><span class="abr-sep" aria-hidden="true">&middot;</span><a class="abr-link abr-art" href="#art-carol" data-from="abridged-m6" data-jump="art-carol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4.5 17.5l5-5 3.4 3.4 2.6-2.4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>View artwork in Part X</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+    </section>
+    <section class="abr-move" id="abridged-m7" aria-labelledby="abridged-m7h">
+      <h3 id="abridged-m7h"><span class="abr-n">VII.</span> The Myth That Became Fact, and Preparing the Way</h3>
+      <p class="first">After a long night of talk with Tolkien and Hugo Dyson in 1931, C.S. Lewis came to see Christianity as the myth that became fact. The Word became flesh.</p>
+      <p>We need not ask our children to believe in Jesus on the same grounds upon which they once believed in Santa Claus.</p>
+      <p>The Author has entered His own story. The infinite has made Himself small enough to be held.</p>
+      <p>And John the Baptist said of Jesus, “He must increase, but I must decrease.” Perhaps Santa can do something similar, pointing a child past himself.</p>
+      <p>Santa decreases. Christ increases.</p>
+      <p class="abr-actions"><a class="abr-link abr-read" href="#s12" data-from="abridged-m7" data-jump="s12"><span>Read Parts XII and XIII in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a><span class="abr-sep" aria-hidden="true">&middot;</span><a class="abr-link abr-art" href="#art-grunewald" data-from="abridged-m7" data-jump="art-grunewald"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4.5 17.5l5-5 3.4 3.4 2.6-2.4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>View artwork in Part XIII</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+    </section>
+    <section class="abr-move" id="abridged-m8" aria-labelledby="abridged-m8h">
+      <h3 id="abridged-m8h"><span class="abr-n">VIII.</span> The Night a Child Becomes Santa Claus, and the Music Goes On</h3>
+      <p class="first">Imagine, if you will, a quiet evening sometime in December.</p>
+      <p>“Is Santa Claus actually real?”</p>
+      <p>“I mean, do you and Mom buy the presents?”</p>
+      <p>“Yes,” he says. “We do.”</p>
+      <p>“Even the bicycle?”</p>
+      <p>“Especially the bicycle. That one took me until almost three in the morning.”</p>
+      <p>“Why did you tell me it was Santa?”</p>
+      <p>And now the father has an opportunity. He tells his child about a man who lived long ago in a city called Myra. Then he says, “I’d like you to help me.”</p>
+      <p>They leave a package on someone else’s doorstep, ring the bell and hurry away. The child instinctively begins to wave. His father gently catches his hand.</p>
+      <p>For years, he had wondered how Santa Claus managed to visit so many houses in a single night. Now, perhaps, he is beginning to understand.</p>
+      <p>There is discord in the music. But I am unwilling to surrender the song.</p>
+      <p>So, do I believe in Santa Claus?</p>
+      <p>I suppose that depends upon what you are asking me.</p>
+      <p>If you are asking whether I believe there was once a Christian bishop whose devotion to Christ inspired acts of extraordinary generosity, and whose memory has traveled across continents, languages and centuries, acquiring the imaginative contributions of countless generations along the way, then yes. I do. And if you are asking whether I believe that someone might come quietly in the night, while a family sleeps, and leave behind something capable of changing the course of their lives without ever requiring them to know his name, then I believe that, too. And I hope that, from time to time, I might have the privilege of being that someone.</p>
+      <p>Might love be older than death?</p>
+      <p>The Christian answer to that question lies sleeping in a manger.</p>
+      <p>For one day they will grow too old to listen for reindeer upon the roof. May they never grow too old to listen for the needs of their neighbors.</p>
+      <p>The Stone Table breaks. Death begins to work backward. And somewhere, beneath all the noise and confusion of the world, the ancient music plays on.</p>
+      <p>For in the beginning was the Word.</p>
+      <p>And the Word became flesh.</p>
+      <p>And the Gift was given.</p>
+      <p>Merry Christmas.</p>
+      <p class="abr-actions"><a class="abr-link abr-read" href="#s14" data-from="abridged-m8" data-jump="s14"><span>Read Parts XIV, XV and XVI in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a><span class="abr-sep" aria-hidden="true">&middot;</span><a class="abr-link abr-art" href="#art-nativity" data-from="abridged-m8" data-jump="art-nativity"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4.5 17.5l5-5 3.4 3.4 2.6-2.4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>View artwork in Part XVI</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+    </section>
+    <p class="abr-end"><a class="abr-link abr-read" href="#s1" data-from="abridged-m8" data-jump="contents"><span>Read the full essay</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
+    <p class="totop"><a href="#top" data-top>&uarr; Back to top</a></p>
+  </section>
   <section class="notes" id="notes" aria-labelledby="notesh">
     <h2 id="notesh">Notes</h2>
     <div class="orn" aria-hidden="true">&#10086;</div>
@@ -1161,15 +1568,17 @@ html[data-view="phone"] .pairgrid{grid-template-columns:1fr;gap:14px}
       </section>
     </div>
   </div>
+  <p class="totop totop-end"><a href="#top" data-top>&uarr; Back to top</a></p>
 </article>
 </main>
 
 <footer class="foot">
   <p><a href="/">&larr; jimmyprehn.com</a> &nbsp;·&nbsp; <a href="/family.html">Meet the family</a></p>
-  <p class="credits">Art: Bicci di Lorenzo, <em>Saint Nicholas Providing Dowries</em>, c. 1433–35, The Metropolitan Museum of Art (CC0). Bicci di Lorenzo, <em>Scene from the Legend of St. Nicholas</em>, c. 1400–10, Indianapolis Museum of Art at Newfields (public domain). Gerard David, <em>Three Legends of Saint Nicholas</em>, c. 1500–20, middle panel, National Galleries of Scotland (public domain). Images via Wikimedia Commons.</p>
+  <p class="credits">Art: Bicci di Lorenzo, <em>Saint Nicholas Providing Dowries</em>, c. 1433–35, The Metropolitan Museum of Art (CC0). Rembrandt, <em>The Philosopher in Meditation</em>, 1632, Musée du Louvre (public domain). Jan Saenredam after Cornelis van Haarlem, <em>Plato’s Cave</em>, 1604, Rijksmuseum (CC0). Raphael, <em>The School of Athens</em>, 1509–11, detail, Vatican Palace (public domain). Bicci di Lorenzo, <em>Scene from the Legend of St. Nicholas</em>, c. 1400–10, Indianapolis Museum of Art at Newfields (public domain). Arthur Rackham, <em>A Christmas Carol</em>, 1915, colour plate facing p. 114 (public domain). John Leech, <em>Ignorance and Want</em> and <em>Mr. Fezziwig’s Ball</em>, 1843 (public domain). Gerard David, <em>Three Legends of Saint Nicholas</em>, c. 1500–20, middle panel, National Galleries of Scotland (public domain). Matthias Grünewald, <em>Isenheim Altarpiece</em>, <em>The Crucifixion</em>, 1512–16, Musée Unterlinden, Colmar (whole panel public domain; detail photo CC BY-SA 4.0). Geertgen tot Sint Jans, <em>The Nativity at Night</em>, c. 1490, National Gallery, London (public domain). Georges de La Tour, <em>The Newborn</em>, c. 1640s, Musée des Beaux-Arts de Rennes (public domain). Gerrit van Honthorst, <em>Adoration of the Shepherds</em>, c. 1622, Pomeranian State Museum, Greifswald (public domain). Images via Wikimedia Commons.</p>
   <p>&copy; Jimmy Prehn</p>
 </footer>
 
+<div class="ret-float" id="ret-float" hidden><button type="button" id="ret-float-btn"><span aria-hidden="true">&larr;</span> Back to 6-Minute Version</button><button type="button" class="ret-x" id="ret-float-x" aria-label="Dismiss">&times;</button></div>
 <script>
 /* Private note delivery. Leave endpoint empty to use the Telegram hand-off.
    To send straight to Telegram later, set endpoint to a small server function
@@ -1216,6 +1625,259 @@ window.SANTA_NOTE_CONFIG = { endpoint: "https://prehn-notes.jrprehn.workers.dev"
       .then(function(){if(timer) clearTimeout(timer);sendBtn.disabled=false});
   });
   document.getElementById('nb-copy').addEventListener('click',function(){var text=compose(); if(!text){st.textContent='Please write a comment first.';return} copyText(text).then(function(){st.textContent='Your note was copied. You can send it to Jimmy however you like, for example on Telegram at @'+cfg.telegram+'.'},function(){st.textContent='Copying did not work in this browser. Please select your text and copy it.'})});
+})();
+</script>
+<script>
+/* Art viewer: tap-to-zoom lightbox for every artwork, plus image carousels. */
+(function(){
+  var MAG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  var lb, stage, lbImg, lbCap, lbClose, lastFocus=null;
+
+  function bestSrc(img){
+    var ss=img.getAttribute('srcset'); if(!ss) return img.currentSrc||img.src;
+    var best=null, bw=-1;
+    ss.split(',').forEach(function(p){var m=p.trim().split(/\s+/); var w=parseInt(m[1],10)||0; if(w>bw){bw=w;best=m[0];}});
+    return best||img.src;
+  }
+  function captionFor(img){
+    var slide=img.closest('.cv-slide');
+    if(slide){ var fig=slide.closest('figure'); var idx=[].indexOf.call(slide.parentNode.children, slide); var cap=fig.querySelectorAll('.cv-cap')[idx]; return cap?(cap.innerText||cap.textContent).replace(/\s+/g,' ').trim():''; }
+    var fig=img.closest('figure'); var fc=fig&&fig.querySelector('figcaption');
+    return fc?(fc.innerText||fc.textContent).replace(/\s+/g,' ').trim():(img.alt||'');
+  }
+  function buildLB(){
+    lb=document.createElement('div'); lb.className='lb'; lb.hidden=true;
+    lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Enlarged artwork');
+    lb.innerHTML='<span class="lb-tip" aria-hidden="true">Tap image to zoom &middot; Esc to close</span><button type="button" class="lb-close" aria-label="Close enlarged image">&times;</button><div class="lb-stage"></div><p class="lb-cap"></p>';
+    document.body.appendChild(lb);
+    stage=lb.querySelector('.lb-stage'); lbCap=lb.querySelector('.lb-cap'); lbClose=lb.querySelector('.lb-close');
+    lbImg=document.createElement('img'); lbImg.alt=''; stage.appendChild(lbImg);
+    lbClose.addEventListener('click',closeLB);
+    lb.addEventListener('click',function(e){ if(e.target===lb||e.target===stage) closeLB(); });
+    lbImg.addEventListener('click',function(e){
+      var on=!lb.classList.contains('actual'); lb.classList.toggle('actual',on);
+      if(on){ var r=lbImg.getBoundingClientRect(); stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2; stage.scrollTop=(stage.scrollHeight-stage.clientHeight)/2; }
+    });
+    document.addEventListener('keydown',function(e){
+      if(lb.hidden) return;
+      if(e.key==='Escape'){ e.preventDefault(); closeLB(); }
+      else if(e.key==='Tab'){ e.preventDefault(); lbClose.focus(); }
+    });
+  }
+  function openLB(img){
+    if(!lb) buildLB();
+    lastFocus=img;
+    lb.classList.remove('actual');
+    lbImg.src=bestSrc(img); lbImg.alt=img.alt||'';
+    lbCap.textContent=captionFor(img);
+    lb.hidden=false; document.body.classList.add('lb-open');
+    lbClose.focus();
+  }
+  function closeLB(){
+    if(!lb||lb.hidden) return;
+    lb.hidden=true; document.body.classList.remove('lb-open'); lb.classList.remove('actual');
+    if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+
+  /* Make every artwork image zoomable */
+  document.querySelectorAll('figure.art img, figure.plate img').forEach(function(img){
+    img.classList.add('zoomable');
+    img.setAttribute('tabindex','0'); img.setAttribute('role','button');
+    img.setAttribute('aria-label',(img.alt?img.alt+' ':'')+'(Tap to enlarge)');
+    var frame=img.parentNode;
+    if(frame.classList.contains('frame')||frame.classList.contains('plate')){
+      if(frame.classList.contains('plate')) frame.classList.add('zoomplate');
+      var h=document.createElement('span'); h.className='zhint'; h.setAttribute('aria-hidden','true'); h.innerHTML=MAG+'<span>Enlarge</span>';
+      frame.appendChild(h);
+    }
+    img.addEventListener('click',function(){openLB(img)});
+    img.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault(); openLB(img);} });
+  });
+
+  /* Carousels */
+  document.querySelectorAll('[data-carousel]').forEach(function(c){
+    var slides=[].slice.call(c.querySelectorAll('.cv-slide'));
+    var caps=[].slice.call(c.querySelectorAll('.cv-cap'));
+    var dots=[].slice.call(c.querySelectorAll('.cv-dot'));
+    var count=c.querySelector('.cv-count');
+    var n=slides.length, cur=0;
+    function show(i){
+      cur=(i+n)%n;
+      slides.forEach(function(s,k){ s.classList.toggle('is-active',k===cur); s.setAttribute('aria-hidden',String(k!==cur)); });
+      caps.forEach(function(s,k){ s.classList.toggle('is-active',k===cur); s.setAttribute('aria-hidden',String(k!==cur)); });
+      dots.forEach(function(d,k){ d.setAttribute('aria-selected',String(k===cur)); });
+      count.textContent=(cur+1)+' / '+n;
+    }
+    c.querySelector('.cv-prev').addEventListener('click',function(){show(cur-1)});
+    c.querySelector('.cv-next').addEventListener('click',function(){show(cur+1)});
+    dots.forEach(function(d,k){ d.addEventListener('click',function(){show(k)}); });
+    c.addEventListener('keydown',function(e){
+      if(lb&&!lb.hidden) return;
+      if(e.key==='ArrowLeft'){e.preventDefault(); show(cur-1);}
+      else if(e.key==='ArrowRight'){e.preventDefault(); show(cur+1);}
+      else if(e.key==='Home'){e.preventDefault(); show(0);}
+      else if(e.key==='End'){e.preventDefault(); show(n-1);}
+    });
+    var sx=0, sy=0, st=0, tracking=false, swiped=false;
+    var stageEl=c.querySelector('.cv-stage');
+    stageEl.addEventListener('touchstart',function(e){ if(e.touches.length!==1) return; sx=e.touches[0].clientX; sy=e.touches[0].clientY; st=Date.now(); tracking=true; swiped=false; },{passive:true});
+    stageEl.addEventListener('touchend',function(e){
+      if(!tracking) return; tracking=false;
+      var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+      if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.3 && Date.now()-st<1200){ swiped=true; show(cur+(dx<0?1:-1)); setTimeout(function(){swiped=false},400); }
+    },{passive:true});
+    stageEl.addEventListener('click',function(e){ if(swiped){ e.stopPropagation(); e.preventDefault(); swiped=false; } },true);
+    show(0);
+  });
+})();
+</script>
+<script>
+/* Version toggle (Full Essay / 6-Minute Version), round-trip links, section navigation */
+(function(){
+  var d=document.documentElement;
+  var full=document.getElementById('full-essay');
+  var abr=document.getElementById('abridged');
+  var notes=document.getElementById('notes'), refs=document.getElementById('refs');
+  var vsw=document.getElementById('vswitch');
+  var fl=document.getElementById('ret-float');
+  var from=null, inline=null, dismissed=false;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setEdition(ed){
+    d.setAttribute('data-edition',ed);
+    var showAbr=(ed==='abridged');
+    abr.hidden=!showAbr;
+    document.querySelectorAll('[data-set-edition]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-set-edition')===ed))});
+    if(showAbr) clearReturn();
+  }
+  function toolbarH(){var t=document.querySelector('.toolbar');return t?t.getBoundingClientRect().height:0}
+  function syncFloat(){ if(!from||dismissed||!inline){fl.hidden=true;return;} var r=inline.getBoundingClientRect(); fl.hidden=(r.top<window.innerHeight-20 && r.bottom>toolbarH()); }
+  var scrollSeq=0;
+  function desiredY(el){
+    var anchor=(inline && el && inline.nextElementSibling===el)?inline:el;
+    return Math.max(0,anchor.getBoundingClientRect().top+window.pageYOffset-toolbarH()-14);
+  }
+  function goTo(el){
+    if(!el) return;
+    var seq=++scrollSeq;
+    window.scrollTo({top:desiredY(el),behavior:reduce?'auto':'smooth'});
+    /* lazy-loaded images above the target can shift the layout mid-scroll; settle on the target */
+    var lastY=null, t0=Date.now();
+    [450,1000,1700,2500].forEach(function(ms){ setTimeout(function(){
+      if(seq!==scrollSeq) return;
+      /* stop settling if the reader has scrolled somewhere else since our last move */
+      if(lastY!==null && Math.abs(window.pageYOffset-lastY)>4) return;
+      var y=desiredY(el);
+      if(Math.abs(y-window.pageYOffset)>3) window.scrollTo({top:y,behavior:'auto'});
+      lastY=window.pageYOffset;
+      syncFloat();
+    },ms); });
+    setTimeout(syncFloat,80);
+  }
+  ['wheel','touchstart','keydown'].forEach(function(ev){ window.addEventListener(ev,function(){scrollSeq++;},{passive:true}); });
+  function isArt(el){return el && el.tagName==='FIGURE'}
+  function clearReturn(){
+    from=null; dismissed=false;
+    if(inline){inline.remove(); inline=null;}
+    fl.hidden=true;
+  }
+  function makeInline(){
+    var p=document.createElement('div'); p.className='ret-inline';
+    var a=document.createElement('a'); a.href='#'; a.className='ret-pill';
+    a.innerHTML='<span aria-hidden="true">&larr;</span> Back to 6-Minute Version';
+    a.addEventListener('click',function(e){e.preventDefault(); backToAbridged();});
+    p.appendChild(a); return p;
+  }
+  function startReturn(mv,target){
+    clearReturn();
+    from=mv;
+    inline=makeInline();
+    if(isArt(target)){ target.parentNode.insertBefore(inline,target); }
+    else { inline.classList.add('ret-after'); var h=target.querySelector('h2')||target; h.parentNode.insertBefore(inline,h.nextSibling); }
+    fl.hidden=false;
+  }
+  function backToAbridged(){
+    var mv=from; clearReturn();
+    setEdition('abridged');
+    var el=mv?document.getElementById(mv):abr;
+    try{history.replaceState(null,'','#'+(mv||'abridged'))}catch(e){}
+    requestAnimationFrame(function(){goTo(el)});
+  }
+  function jumpFromAbridged(mv,id){
+    setEdition('full');
+    var t=document.getElementById(id);
+    startReturn(mv,t);
+    try{history.replaceState(null,'','#'+id)}catch(e){}
+    requestAnimationFrame(function(){goTo(t)});
+  }
+  document.querySelectorAll('[data-set-edition]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var ed=b.getAttribute('data-set-edition');
+      if(d.getAttribute('data-edition')===ed) return;
+      setEdition(ed);
+      requestAnimationFrame(function(){goTo(vsw)});
+    });
+  });
+  document.querySelectorAll('.abr-link[data-jump]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      jumpFromAbridged(a.getAttribute('data-from'),a.getAttribute('data-jump'));
+    });
+  });
+  document.getElementById('ret-float-btn').addEventListener('click',backToAbridged);
+  document.getElementById('ret-float-x').addEventListener('click',function(){dismissed=true;fl.hidden=true;});
+  /* hide the floating pill while the inline pill is on screen */
+  if('IntersectionObserver' in window && inline!==undefined){
+    var io=new IntersectionObserver(function(){
+      if(!from||dismissed) return;
+      if(!inline) return;
+      var r=inline.getBoundingClientRect();
+      fl.hidden=(r.top<window.innerHeight && r.bottom>0);
+    },{threshold:[0,1]});
+    var tick=function(){
+      if(!from||dismissed){fl.hidden=true;return}
+      if(!inline) return;
+      var r=inline.getBoundingClientRect();
+      fl.hidden=(r.top<window.innerHeight-20 && r.bottom>toolbarH());
+    };
+    window.addEventListener('scroll',tick,{passive:true});
+    window.addEventListener('resize',tick);
+  }
+  /* Contents + Top links */
+  function contentsTarget(){
+    var toc=document.getElementById('contents');
+    if(toc && toc.offsetParent!==null) return toc;
+    var side=document.querySelector('.sidetoc');
+    if(side && side.offsetParent!==null) return document.querySelector('.layout');
+    return toc;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[data-top],a[data-contents]'):null;
+    if(!a) return;
+    e.preventDefault();
+    if(a.hasAttribute('data-top')){ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); try{history.replaceState(null,'',location.pathname+location.search)}catch(x){} }
+    else { var t=contentsTarget(); goTo(t); try{history.replaceState(null,'','#contents')}catch(x){} }
+  });
+  /* section micro-nav: make sure the full essay is showing */
+  document.querySelectorAll('.snav a').forEach(function(a){
+    a.addEventListener('click',function(){ if(d.getAttribute('data-edition')==='abridged') setEdition('full'); });
+  });
+  /* deep links on load / hash change */
+  function handleHash(initial){
+    var h=(location.hash||'').slice(1);
+    if(!h){ if(initial) setEdition('full'); return; }
+    if(h==='abridged'||/^abridged-m[1-8]$/.test(h)){
+      setEdition('abridged');
+      var el=document.getElementById(h);
+      requestAnimationFrame(function(){goTo(el)});
+    } else {
+      if(d.getAttribute('data-edition')==='abridged') setEdition('full');
+      if(!initial){ var t=document.getElementById(h); if(t) requestAnimationFrame(function(){goTo(t)}); }
+    }
+  }
+  window.addEventListener('hashchange',function(){handleHash(false)});
+  /* TOC links inside abridged? none. Initial state */
+  handleHash(true);
+  if(!d.getAttribute('data-edition')) setEdition('full');
 })();
 </script>
 </body>

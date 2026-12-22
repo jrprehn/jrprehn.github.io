@@ -1132,11 +1132,11 @@ html[data-view="web"] .stage{padding:0}
           <textarea id="nb-msg" name="message" maxlength="1500" required></textarea>
           <div class="hp" aria-hidden="true"><label for="nb-hp">Leave this empty</label><input id="nb-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="actions">
-            <button type="submit" id="nb-send">Send privately on Telegram</button>
+            <button type="submit" id="nb-send">Send note</button>
             <button type="button" class="secondary" id="nb-copy">Copy my note</button>
           </div>
           <p class="status" id="nb-status" role="status" aria-live="polite"></p>
-          <p class="fine" id="nb-fine">This opens a chat with Jimmy on Telegram (<a href="https://t.me/jrprehn" target="_blank" rel="noopener noreferrer">@jrprehn</a>) with your note filled in. Press <strong>Send</strong> there to deliver it. If you don't use Telegram, tap “Copy my note”.</p>
+          <p class="fine" id="nb-fine">Your note goes privately to Jimmy through Telegram. It is not posted or shown on this page. If sending fails, tap “Copy my note” and send it to Jimmy another way, for example on Telegram at <a href="https://t.me/jrprehn" target="_blank" rel="noopener noreferrer">@jrprehn</a>.</p>
         </form>
       </section>
     </div>
@@ -1155,7 +1155,7 @@ html[data-view="web"] .stage{padding:0}
    To send straight to Telegram later, set endpoint to a small server function
    that holds the bot token (never put a token in this page). It receives
    POST JSON {name, message, page}. */
-window.SANTA_NOTE_CONFIG = { endpoint: "", telegram: "jrprehn" };
+window.SANTA_NOTE_CONFIG = { endpoint: "https://prehn-notes.jrprehn.workers.dev", telegram: "jrprehn" };
 </script>
 <script>
 (function(){
@@ -1177,23 +1177,23 @@ window.SANTA_NOTE_CONFIG = { endpoint: "", telegram: "jrprehn" };
   var form=document.getElementById('noteform'), st=document.getElementById('nb-status');
   var nameEl=document.getElementById('nb-name'), msgEl=document.getElementById('nb-msg');
   function compose(){var n=nameEl.value.trim(), m=msgEl.value.trim(); if(!m) return ''; return 'A note on "The Deeper Magic of Christmas"'+(n?' from '+n:'')+':\n\n'+m}
+  var shownAt=Date.now();
+  var sendBtn=document.getElementById('nb-send');
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(document.getElementById('nb-hp').value) return;
     var text=compose();
     if(!text){st.textContent='Please write a comment first.';msgEl.focus();return}
-    if(cfg.endpoint){
-      st.textContent='Sending…';
-      fetch(cfg.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nameEl.value.trim(),message:msgEl.value.trim(),page:location.href})})
-        .then(function(r){if(!r.ok) throw new Error('bad');st.textContent='Thank you. Your note was sent privately to Jimmy.';form.reset()})
-        .catch(function(){st.textContent='Sorry, that did not send. You can copy your note and send it to @'+cfg.telegram+' on Telegram.'});
-      return;
-    }
-    copyText(text).catch(function(){});
-    var tg='https://t.me/'+cfg.telegram+'?text='+encodeURIComponent(text);
-    var w=window.open(tg,'_blank','noopener');
-    if(!w){location.href=tg}
-    st.textContent='Your note was copied and Telegram is opening. Paste it into the chat if needed, then press Send.';
+    if(!cfg.endpoint){st.textContent='Sorry, notes cannot be sent right now. You can copy your note and send it to @'+cfg.telegram+' on Telegram.';return}
+    st.textContent='Sending…';
+    sendBtn.disabled=true;
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort()},15000):null;
+    fetch(cfg.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl?ctrl.signal:undefined,
+      body:JSON.stringify({name:nameEl.value.trim(),message:msgEl.value.trim(),website:document.getElementById('nb-hp').value,elapsed:Date.now()-shownAt,page:location.href})})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||!j||j.ok!==true) throw new Error('bad')})})
+      .then(function(){st.textContent='Thank you. Your note was sent privately to Jimmy.';form.reset();shownAt=Date.now()})
+      .catch(function(){st.textContent='Sorry, your note did not send. It is still here: tap “Copy my note” and send it to Jimmy another way, for example on Telegram at @'+cfg.telegram+'.'})
+      .then(function(){if(timer) clearTimeout(timer);sendBtn.disabled=false});
   });
   document.getElementById('nb-copy').addEventListener('click',function(){var text=compose(); if(!text){st.textContent='Please write a comment first.';return} copyText(text).then(function(){st.textContent='Your note was copied. You can send it to Jimmy however you like, for example on Telegram at @'+cfg.telegram+'.'},function(){st.textContent='Copying did not work in this browser. Please select your text and copy it.'})});
 })();

@@ -319,7 +319,7 @@ body.lb-open{overflow:hidden}
   .carousel .cv-caps{display:none !important}
 }
 
-/* ===== Version toggle, 6-Minute Version, section navigation, return pill ===== */
+/* ===== Version toggle, 7-Minute Version, section navigation, return pill ===== */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .vswitch{text-align:center;padding:30px 20px 6px}
 .vs-seg{display:inline-flex;padding:4px;border:1px solid var(--gold);border-radius:999px;background:var(--paper2);box-shadow:0 1px 0 rgba(168,131,58,.18) inset;max-width:100%}
@@ -371,7 +371,7 @@ html[data-view="phone"] .snav a{padding:6px 9px}
 .totop a{color:var(--muted);opacity:.8;text-decoration:none;padding:6px 10px}
 .totop a:hover,.totop a:focus-visible{color:var(--red);opacity:1}
 .totop-end{margin:6px auto 30px}
-/* return to 6-minute version */
+/* return to 7-minute version */
 .ret-inline{display:flex;justify-content:center;margin:0 auto 14px}
 .ret-inline.ret-after{margin:14px auto 4px}
 .ret-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;background:var(--paper2);color:var(--green);font-family:'Cinzel',Georgia,serif;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer}
@@ -445,9 +445,9 @@ html[data-view="phone"] .snav a{padding:6px 9px}
   <div class="vswitch js-only" id="vswitch">
     <div class="vs-seg" role="group" aria-label="Choose which version to read">
       <button type="button" class="vs-btn" id="vs-full" data-set-edition="full" aria-pressed="true" aria-controls="full-essay"><span class="vs-t">The Full Essay</span><span class="vs-h">~45 min read</span></button>
-      <button type="button" class="vs-btn" id="vs-short" data-set-edition="abridged" aria-pressed="false" aria-controls="abridged"><span class="vs-t">The 6-Minute Version</span><span class="vs-h">~6 min read</span></button>
+      <button type="button" class="vs-btn" id="vs-short" data-set-edition="abridged" aria-pressed="false" aria-controls="abridged"><span class="vs-t">The 7-Minute Version</span><span class="vs-h">~7 min read</span></button>
     </div>
-    <p class="vs-note">Short on time? The 6-minute version keeps the heart of the essay. The full essay holds every section, with the artwork.</p>
+    <p class="vs-note">Short on time? The 7-minute version keeps the heart of the essay. The full essay holds every section, with the artwork.</p>
   </div>
 
   <div class="layout" id="full-essay">
@@ -1382,9 +1382,9 @@ html[data-view="phone"] .snav a{padding:6px 9px}
   <section class="abridged" id="abridged" aria-labelledby="abrh" hidden>
     <header class="abr-head">
       <p class="abr-kicker">The Deeper Magic of Christmas</p>
-      <h2 id="abrh">The 6-Minute Version</h2>
+      <h2 id="abrh">The 7-Minute Version</h2>
       <div class="orn" aria-hidden="true">&#10086; &#10022; &#10086;</div>
-      <p class="abr-sub">The whole essay in eight short movements, about a six-minute read. Each movement links to its full sections and to the artwork in the full essay.</p>
+      <p class="abr-sub">The whole essay in eight short movements, about a seven-minute read. Each movement links to its full sections and to the artwork in the full essay.</p>
     </header>
     <ol class="abr-toc" aria-label="Movements">
       <li><a href="#abridged-m1"><span class="tn">I</span><span class="tt">In the Beginning, There Was a Song</span></a></li>
@@ -1399,24 +1399,27 @@ html[data-view="phone"] .snav a{padding:6px 9px}
     <section class="abr-move" id="abridged-m1" aria-labelledby="abridged-m1h">
       <h3 id="abridged-m1h"><span class="abr-n">I.</span> In the Beginning, There Was a Song</h3>
       <p class="first">Before there were children listening for the sound of sleigh bells upon snow-covered rooftops, before there were shepherds keeping watch over their flocks by night, before there were kings and kingdoms, temples and towers, poets and philosophers, before there was even an ear with which to hear or a tongue with which to sing, there was, according to some of the oldest and most beautiful traditions of human imagination, a song.</p>
-      <p>In Tolkien’s <em>Silmarillion</em>, the Ainur weave a magnificent harmony. Then Melkor weaves discord into the music. Yet Ilúvatar rises and introduces another theme. And then another.</p>
+      <p>In Tolkien’s <em>Silmarillion</em>, Ilúvatar gives the Ainur a musical theme, and from that theme they weave a magnificent harmony. Then Melkor weaves discord into the music. Yet Ilúvatar rises and introduces another theme. And then another.</p>
       <p>Evil may introduce itself into the music of the world. It may even become, for a time, the loudest thing we hear. But it does not possess the authority to determine how the song will end.</p>
-      <p>Long before books, everything a people knew had to survive the winter in the memories of those seated around a fire. In short, you might tell a story.</p>
+      <p>Perhaps every bedtime story is, in some small way, an echo of the music by which the world began. Long before books, everything a people knew had to survive the winter in the memories of those seated around a fire. In short, you might tell a story.</p>
+      <p>We want them to remember when we are no longer there to remind them.</p>
       <p class="abr-actions"><a class="abr-link abr-read" href="#s1" data-from="abridged-m1" data-jump="s1"><span>Read Parts I and II in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a><span class="abr-sep" aria-hidden="true">&middot;</span><a class="abr-link abr-art" href="#art-rembrandt" data-from="abridged-m1" data-jump="art-rembrandt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4.5 17.5l5-5 3.4 3.4 2.6-2.4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>View artwork in Part II</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
     </section>
     <section class="abr-move" id="abridged-m2" aria-labelledby="abridged-m2h">
       <h3 id="abridged-m2h"><span class="abr-n">II.</span> A Likely Story, and Why Myths Last</h3>
       <p class="first">Plato’s <em>Timaeus</em> calls its account of the universe an <em>eikōs mythos</em>. A likely story.</p>
+      <p>Modern listeners often hear the word story and assume it means something less than true, as though only what can be weighed and measured deserves to be called real.</p>
       <p>But I wonder whether we have sometimes confused the limits of a particular instrument with the limits of existence itself. A microscope is a magnificent instrument. I would hesitate to employ one to determine whether I have been a good father.</p>
-      <p>We may spend an afternoon defining courage. Or we may follow a frightened little hobbit into Mordor. It gives the imagination somewhere to stand.</p>
-      <p>We have developed a rather unfortunate habit of using the word myth as a synonym for falsehood. Certain stories endure because they have somehow anticipated us.</p>
-      <p>The discord requires a song.</p>
+      <p>And it is here that stories possess a peculiar and enduring power. We may spend an afternoon defining courage. Or we may follow a frightened little hobbit into Mordor. It gives the imagination somewhere to stand.</p>
+      <p>We have developed a rather unfortunate habit of using the word myth as a synonym for falsehood. Historically, the word possesses a considerably richer inheritance. Certain stories endure because generation after generation discovers that they have somehow anticipated us.</p>
+      <p>Here, I think, Tolkien’s Melkor has something important to teach us. The discord requires a song.</p>
+      <p>And perhaps nowhere in our modern cultural life is that relationship between an original song and its accumulated distortions more visible than in the curious case of Santa Claus.</p>
       <p class="abr-actions"><a class="abr-link abr-read" href="#s3" data-from="abridged-m2" data-jump="s3"><span>Read Parts III and IV in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a><span class="abr-sep" aria-hidden="true">&middot;</span><a class="abr-link abr-art" href="#art-plato" data-from="abridged-m2" data-jump="art-plato"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4.5 17.5l5-5 3.4 3.4 2.6-2.4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>View artwork in Part III</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
     </section>
     <section class="abr-move" id="abridged-m3" aria-labelledby="abridged-m3h">
       <h3 id="abridged-m3h"><span class="abr-n">III.</span> The Bishop Beneath the Beard</h3>
       <p class="first">Before there was a North Pole workshop, there was a city called Myra. Nicholas, a Christian bishop, learned of a father too poor to provide dowries for his three daughters. He is said to have come under cover of darkness and secretly left gold enough to change their circumstances.</p>
-      <p>Why hide? He disappears. He leaves the gold and takes his reputation home with him.</p>
+      <p>Why hide? Why surrender the opportunity to be thanked? Perhaps because Nicholas understood something about the complicated relationship between generosity and human dignity. He disappears. He leaves the gold and takes his reputation home with him.</p>
       <p>Over the centuries, that anonymous gift gathered new names and eventually the red-suited Santa of the soda advertisements.</p>
       <p>The bishop who surrendered recognition became a brand. The anonymous gift acquired a suggested retail price.</p>
       <p>Somewhere along the way, Melkor seems to have gotten his hands on the Christmas music.</p>
@@ -1424,18 +1427,20 @@ html[data-view="phone"] .snav a{padding:6px 9px}
     </section>
     <section class="abr-move" id="abridged-m4" aria-labelledby="abridged-m4h">
       <h3 id="abridged-m4h"><span class="abr-n">IV.</span> A Rather Large Red Herring</h3>
-      <p class="first">But Jimmy, isn’t it simply wrong to lie to your children?</p>
+      <p class="first">At this point, I can almost hear the objection.</p>
+      <p>But Jimmy, isn’t it simply wrong to lie to your children?</p>
       <p>It is a fair question. I’ll admit, an Arctic workshop and a sleigh pulled by flying reindeer make for a rather extraordinary claim. I will concede that the empirical case presents certain difficulties.</p>
-      <p>But consider the child who lies awake on Christmas Eve, listening. He learns, perhaps for the first time, that something wonderful might be happening on his behalf while he sleeps. The courage to hope for something that has not yet arrived.</p>
-      <p>But there is a difference between inviting a child into the imaginative life of a family and making the preservation of a fiction more important than the preservation of that child’s trust. When a child earnestly asks for the truth, there is something sacred about the moment. We ought to honor it.</p>
+      <p>But perhaps we might set that red herring aside for a moment.</p>
+      <p>Consider the child who lies awake on Christmas Eve, listening. He learns, perhaps for the first time, that something wonderful might be happening on his behalf while he sleeps. He is exercising the courage to hope for something that has not yet arrived.</p>
+      <p>I would, however, make an important distinction. There is a difference between inviting a child into the imaginative life of a family and making the preservation of a fiction more important than the preservation of that child’s trust. When a child earnestly asks for the truth, there is something sacred about the moment. We ought to honor it.</p>
       <p>What interests me is whether, when the time comes for the childhood account to yield to a more mature understanding, we have something beautiful enough to offer in its place.</p>
       <p class="abr-actions"><a class="abr-link abr-read" href="#s6" data-from="abridged-m4" data-jump="s6"><span>Read Part VI in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
     </section>
     <section class="abr-move" id="abridged-m5" aria-labelledby="abridged-m5h">
       <h3 id="abridged-m5h"><span class="abr-n">V.</span> Always Winter, and the Deeper Magic</h3>
       <p class="first">In C.S. Lewis’s Narnia, the White Witch has brought the land under a terrible enchantment. Always winter and never Christmas.</p>
-      <p>Then, as Aslan draws near, Father Christmas arrives with gifts for the children. What might I give this child that will help him become the person he was created to be? And what might I give that costs me more than money? My attention. My patience. An uninterrupted afternoon.</p>
-      <p>But Edmund, the traitor, is saved when Aslan offers himself in his place and is killed upon the Stone Table. The Stone Table breaks. And in the first light of morning, Aslan stands before them alive.</p>
+      <p>Then, as Aslan draws near, Father Christmas arrives with gifts for the children, gifts that tell them something about who they are becoming. What might I give this child that will help him become the person he was created to be? And what might I give that costs me more than money? My attention. My patience. An uninterrupted afternoon.</p>
+      <p>But the arrival of Father Christmas is only a prelude to the deeper mystery unfolding in Narnia. Edmund, the traitor, is saved when Aslan offers himself in his place and is killed upon the Stone Table. The Stone Table breaks. And in the first light of morning, Aslan stands before them alive. There is a Deeper Magic at work, and death itself begins to work backward.</p>
       <p>The commercial Santa keeps a moral ledger. It is a theology of works with excellent seasonal merchandising. But God comes to us while we are still sinners.</p>
       <p>Perhaps the most Christian thing we could do for Santa is persuade him to tear up the naughty list.</p>
       <p>To show you what that kind of giving looks like, I would like to tell you another Christmas story.</p>
@@ -1447,23 +1452,23 @@ html[data-view="phone"] .snav a{padding:6px 9px}
       <p>So Della sold her beautiful hair to buy Jim a platinum chain for his treasured watch. Jim, it turned out, had sold the watch to buy Della the jeweled combs she had long admired.</p>
       <p>The economic transaction is a disaster. The revelation is magnificent.</p>
       <p>Then there is Scrooge, who wakes on Christmas morning and secretly sends the Cratchits an enormous turkey. And there is George Bailey, who believed his life had fallen short, until his neighbors arrived with their savings. The man who believed himself bankrupt discovers that he has been storing treasure in places his accounting ledgers were never designed to record.</p>
-      <p>There is, however, one child I cannot leave out of this Christmas story. Santa brought his classmate a new bicycle. Santa brought him a pair of socks. Was I not good enough?</p>
+      <p>There is, however, one child I cannot leave out of this Christmas story. He is the child who returns to school after Christmas and discovers that Santa brought his classmate a new bicycle. Santa brought him a pair of socks. Was I not good enough?</p>
       <p>If the story of Santa Claus communicates to those children that wealth is evidence of goodness and scarcity evidence of moral deficiency, then we have wandered a very long way from the house in Myra.</p>
       <p>The family facing eviction may indeed need hope. They may also need the rent. The beauty of Nicholas’s generosity was that the gold was real.</p>
       <p class="abr-actions"><a class="abr-link abr-read" href="#s9" data-from="abridged-m6" data-jump="s9"><span>Read Parts IX, X and XI in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a><span class="abr-sep" aria-hidden="true">&middot;</span><a class="abr-link abr-art" href="#art-carol" data-from="abridged-m6" data-jump="art-carol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4.5 17.5l5-5 3.4 3.4 2.6-2.4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>View artwork in Part X</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
     </section>
     <section class="abr-move" id="abridged-m7" aria-labelledby="abridged-m7h">
       <h3 id="abridged-m7h"><span class="abr-n">VII.</span> The Myth That Became Fact, and Preparing the Way</h3>
-      <p class="first">After a long night of talk with Tolkien and Hugo Dyson in 1931, C.S. Lewis came to see Christianity as the true myth, a myth that really happened, an idea he later called the myth that became fact. The Word became flesh.</p>
-      <p>We need not ask our children to believe in Jesus on the same grounds upon which they once believed in Santa Claus.</p>
+      <p class="first">There is a remarkable moment in the life of C.S. Lewis that bears directly upon this discussion. After a long night of talk with Tolkien and Hugo Dyson in 1931, C.S. Lewis came to see Christianity as the true myth, a myth that really happened, an idea he later called the myth that became fact. The Word became flesh.</p>
+      <p>Christianity stakes its claim upon events understood to have occurred, and this is precisely why I believe Christian parents can afford to distinguish openly between the stories they tell. We need not ask our children to believe in Jesus on the same grounds upon which they once believed in Santa Claus.</p>
       <p>The Author has entered His own story. The infinite has made Himself small enough to be held.</p>
-      <p>And John the Baptist said of Jesus, “He must increase, but I must decrease.” Perhaps Santa can do something similar, pointing a child past himself.</p>
+      <p>There is another figure who enters the Christian story at Advent: John the Baptist. And John the Baptist said of Jesus, “He must increase, but I must decrease.” Perhaps Santa can do something similar, pointing a child past himself.</p>
       <p>Santa decreases. Christ increases.</p>
       <p class="abr-actions"><a class="abr-link abr-read" href="#s12" data-from="abridged-m7" data-jump="s12"><span>Read Parts XII and XIII in full</span> <span class="ar" aria-hidden="true">&rarr;</span></a><span class="abr-sep" aria-hidden="true">&middot;</span><a class="abr-link abr-art" href="#art-grunewald" data-from="abridged-m7" data-jump="art-grunewald"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4.5 17.5l5-5 3.4 3.4 2.6-2.4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>View artwork in Part XIII</span> <span class="ar" aria-hidden="true">&rarr;</span></a></p>
     </section>
     <section class="abr-move" id="abridged-m8" aria-labelledby="abridged-m8h">
       <h3 id="abridged-m8h"><span class="abr-n">VIII.</span> The Night a Child Becomes Santa Claus, and the Music Goes On</h3>
-      <p class="first">Imagine, if you will, a quiet evening sometime in December.</p>
+      <p class="first">Imagine, if you will, a quiet evening sometime in December. A father is sitting at the kitchen table when one of his children comes into the room.</p>
       <p>“Is Santa Claus actually real?”</p>
       <p>“I mean, do you and Mom buy the presents?”</p>
       <p>“Yes,” he says. “We do.”</p>
@@ -1471,14 +1476,16 @@ html[data-view="phone"] .snav a{padding:6px 9px}
       <p>“Especially the bicycle. That one took me until almost three in the morning.”</p>
       <p>“Why did you tell me it was Santa?”</p>
       <p>And now the father has an opportunity. He tells his child about a man who lived long ago in a city called Myra. Then he says, “I’d like you to help me.”</p>
-      <p>They leave a package on someone else’s doorstep, ring the bell and hurry away. The child instinctively begins to wave. His father gently catches his hand.</p>
+      <p>And so, one evening, they leave a package on someone else’s doorstep, ring the bell and hurry away. The child instinctively begins to wave. His father gently catches his hand.</p>
       <p>For years, he had wondered how Santa Claus managed to visit so many houses in a single night. Now, perhaps, he is beginning to understand.</p>
-      <p>There is discord in the music. But I am unwilling to surrender the song.</p>
+      <p>We have inherited a Christmas surrounded by extraordinary beauty and considerable confusion. There is discord in the music. But I am unwilling to surrender the song.</p>
       <p>So, do I believe in Santa Claus?</p>
       <p>I suppose that depends upon what you are asking me.</p>
       <p>If you are asking whether I believe there was once a Christian bishop whose devotion to Christ inspired acts of extraordinary generosity, and whose memory has traveled across continents, languages and centuries, acquiring the imaginative contributions of countless generations along the way, then yes. I do. And if you are asking whether I believe that someone might come quietly in the night, while a family sleeps, and leave behind something capable of changing the course of their lives without ever requiring them to know his name, then I believe that, too. And I hope that, from time to time, I might have the privilege of being that someone.</p>
+      <p>But there is another question beneath all these questions.</p>
       <p>Might love be older than death?</p>
       <p>The Christian answer to that question lies sleeping in a manger.</p>
+      <p>And now the invitation has come to us, to teach our children that they, too, have been given a part in the music.</p>
       <p>For one day they will grow too old to listen for reindeer upon the roof. May they never grow too old to listen for the needs of their neighbors.</p>
       <p>The Stone Table breaks. Death begins to work backward. And somewhere, beneath all the noise and confusion of the world, the ancient music plays on.</p>
       <p>For in the beginning was the Word.</p>
@@ -1579,7 +1586,7 @@ html[data-view="phone"] .snav a{padding:6px 9px}
   <p>&copy; Jimmy Prehn</p>
 </footer>
 
-<div class="ret-float" id="ret-float" hidden><button type="button" id="ret-float-btn"><span aria-hidden="true">&larr;</span> Back to 6-Minute Version</button><button type="button" class="ret-x" id="ret-float-x" aria-label="Dismiss">&times;</button></div>
+<div class="ret-float" id="ret-float" hidden><button type="button" id="ret-float-btn"><span aria-hidden="true">&larr;</span> Back to 7-Minute Version</button><button type="button" class="ret-x" id="ret-float-x" aria-label="Dismiss">&times;</button></div>
 <script>
 /* Private note delivery. Leave endpoint empty to use the Telegram hand-off.
    To send straight to Telegram later, set endpoint to a small server function
@@ -1733,7 +1740,7 @@ window.SANTA_NOTE_CONFIG = { endpoint: "https://prehn-notes.jrprehn.workers.dev"
 })();
 </script>
 <script>
-/* Version toggle (Full Essay / 6-Minute Version), round-trip links, section navigation */
+/* Version toggle (Full Essay / 7-Minute Version), round-trip links, section navigation */
 (function(){
   var d=document.documentElement;
   var full=document.getElementById('full-essay');
@@ -1784,7 +1791,7 @@ window.SANTA_NOTE_CONFIG = { endpoint: "https://prehn-notes.jrprehn.workers.dev"
   function makeInline(){
     var p=document.createElement('div'); p.className='ret-inline';
     var a=document.createElement('a'); a.href='#'; a.className='ret-pill';
-    a.innerHTML='<span aria-hidden="true">&larr;</span> Back to 6-Minute Version';
+    a.innerHTML='<span aria-hidden="true">&larr;</span> Back to 7-Minute Version';
     a.addEventListener('click',function(e){e.preventDefault(); backToAbridged();});
     p.appendChild(a); return p;
   }
